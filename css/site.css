@@ -628,3 +628,8 @@ section { padding: 72px 0; }
     97% { opacity: 1; }
   }
 }
+
+/* Controller icon beside "Full Controller Support". */
+.pad-icon { flex: none; width: 1.35em; height: 1.35em; }
+.with-icon { display: inline-flex; align-items: center; gap: 0.45em; }
+.platform-notes .with-icon { display: flex; justify-content: center; }
