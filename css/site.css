@@ -88,6 +88,11 @@ h2 {
   text-shadow: 0 0 18px rgba(255, 63, 180, 0.55), 0 0 2px rgba(255, 63, 180, 0.9);
 }
 
+h2, h3 { text-wrap: balance; }
+/* No single word left alone on the last line. Centred text is balanced instead. */
+.lead, .pillar li, .pilot p, .boss p, .squad-note, .gallery figcaption { text-wrap: pretty; }
+.pitch, .platforms .lead, .footer p { text-wrap: balance; }
+
 h3 {
   font-size: 1.5rem;
   font-weight: 800;
@@ -158,8 +163,8 @@ section { padding: 72px 0; }
 
 .hero h1 { margin: 0; }
 
-/* On phones the tagline is two lines, one sentence each. */
-@media (max-width: 559px) { .tagline span { display: block; } }
+/* On phones the tagline (and any heading marked .two-line) breaks where its spans do, one phrase per line. */
+@media (max-width: 559px) { .tagline span, .two-line span { display: block; } }
 
 .tagline {
   font-family: var(--display);
@@ -588,7 +593,8 @@ section { padding: 72px 0; }
 .doc strong { color: var(--text); }
 .doc ul { padding-left: 1.2em; }
 .doc hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
-.doc .contact-email { font-size: 1.2rem; font-weight: 700; }
+/* The address is one long word: shrink it on narrow phones so it stays inside the column. */
+.doc .contact-email { font-size: min(1.2rem, 5vw); font-weight: 700; overflow-wrap: anywhere; }
 .doc .updated { margin-top: 36px; font-size: 0.92rem; color: var(--dim); }
 
 .placeholder {
@@ -633,3 +639,43 @@ section { padding: 72px 0; }
 .pad-icon { flex: none; width: 1.35em; height: 1.35em; }
 .with-icon { display: inline-flex; align-items: center; gap: 0.45em; }
 .platform-notes .with-icon { display: flex; justify-content: center; }
+
+/* ── Phones ───────────────────────────────────────── */
+
+@media (max-width: 559px) {
+  /* Tighter vertical rhythm: 72px above and below every section is a lot of empty screen on a phone. */
+  section { padding: 52px 0; }
+  .hero { padding-bottom: 40px; }
+  .lead { margin-bottom: 24px; }
+
+  /* Both chips fit on one row down to 360px wide. */
+  .chips { gap: 6px; margin-bottom: 20px; }
+  .chips li { padding: 4px 10px; }
+
+  /* Store buttons: one tidy column of equal rows, logo on the left and its label on the right. */
+  .stores { flex-direction: column; align-items: center; gap: 10px; }
+  .store { flex: none; width: min(100%, 320px); }
+  .store > a,
+  .store > span {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+  }
+  .store small { white-space: nowrap; }
+
+  /* Boone leads: a taller picture and a bigger name than the six cards under him. */
+  .pilot.lead-pilot .scene { aspect-ratio: 16 / 10; }
+  .pilot.lead-pilot h3 { font-size: 1.75rem; }
+
+  .gallery { gap: 18px; }
+
+  /* Footer: the four links as a 2 x 2 grid of full-size tap targets. */
+  .footer { padding: 32px 0 40px; }
+  .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; max-width: 340px; margin-inline: auto; }
+  .footer-links a { display: flex; align-items: center; justify-content: center; min-height: 44px; }
+  /* Trademark notices: one short paragraph each, small and quiet, instead of one dense block. */
+  .footer .trademarks { font-size: 0.75rem; }
+  .footer .trademarks span { display: block; text-wrap: balance; }
+  .footer .trademarks span + span { margin-top: 6px; }
+}
