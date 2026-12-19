@@ -7,16 +7,15 @@
    becomes a link with the label you set here.
    ════════════════════════════════════════════════════════════════════ */
 var STORE_LINKS = {
-  ios:     { url: "", label: "Download" },   // Apple App Store
-  android: { url: "", label: "Get it" },     // Google Play
   steam:   { url: "", label: "Wishlist" },   // Steam (use "Buy now" once it is out)
-  epic:    { url: "", label: "Wishlist" }    // Epic Games Store
+  epic:    { url: "", label: "Wishlist" },   // Epic Games Store
+  xbox:    { url: "", label: "Wishlist" }    // Xbox (Microsoft Store)
 };
 
 (function () {
   "use strict";
 
-  /* Store buttons: <li class="store" data-store="ios"><span><b>App Store</b><small>Coming soon</small></span></li> */
+  /* Store buttons: <li class="store" data-store="steam"><span><b>Steam</b><small>Coming soon</small></span></li> */
   document.querySelectorAll(".store[data-store]").forEach(function (li) {
     var cfg = STORE_LINKS[li.getAttribute("data-store")];
     var span = li.querySelector("span");
