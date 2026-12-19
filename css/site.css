@@ -158,6 +158,9 @@ section { padding: 72px 0; }
 
 .hero h1 { margin: 0; }
 
+/* On phones the tagline is two lines, one sentence each. */
+@media (max-width: 559px) { .tagline span { display: block; } }
+
 .tagline {
   font-family: var(--display);
   font-size: clamp(1.5rem, 5vw, 2.4rem);
