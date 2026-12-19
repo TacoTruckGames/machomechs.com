@@ -258,7 +258,7 @@ section { padding: 72px 0; }
   border-radius: var(--radius);
   overflow: hidden;
 }
-.pillar img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
+.pillar img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .pillar-body { padding: 20px 22px 24px; }
 .pillar h3 { color: var(--pink-2); }
 .pillar:nth-child(2) h3 { color: var(--cyan); }
@@ -343,11 +343,11 @@ section { padding: 72px 0; }
 
 .bosses { position: relative; isolation: isolate; overflow: hidden; }
 .bosses-art { position: absolute; inset: 0; z-index: -2; }
-.bosses-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.bosses-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 .bosses::before {
   content: "";
   position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, var(--bg) 0%, rgba(18, 3, 32, 0.82) 18%, rgba(18, 3, 32, 0.78) 82%, var(--bg) 100%);
+  background: linear-gradient(180deg, var(--bg) 0%, rgba(18, 3, 32, 0.7) 18%, rgba(18, 3, 32, 0.62) 82%, var(--bg) 100%);
 }
 
 .boss-list {
@@ -392,6 +392,7 @@ section { padding: 72px 0; }
   grid-template-columns: 1fr;
 }
 @media (min-width: 560px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 980px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
 
 .gallery figure { margin: 0; }
 .gallery a {
