@@ -62,11 +62,13 @@
         <li>Built for controllers</li>
         <li>One price, no ads, no in-app purchases</li>
       </ul>
-      <!-- Store buttons: set the URLs in js/site.js (STORE_LINKS); these stay "Coming soon" until then. -->
+      <!-- Store buttons: set the URLs in js/site.js (STORE_LINKS); these stay "Coming soon" until then.
+           Logos are the stores' own artwork (Valve, Epic): do not recolour, stretch or crop them, and keep the padding around them.
+           Xbox stays a text button until the official Xbox artwork comes from the Xbox Game Dev Portal. -->
       <ul class="stores" aria-label="Stores">
-        <li class="store" data-store="steam"><span><b>Steam</b><small>Coming soon</small></span></li>
-        <li class="store" data-store="epic"><span><b>Epic Games Store</b><small>Coming soon</small></span></li>
-        <li class="store" data-store="xbox"><span><b>Xbox</b><small>Coming soon</small></span></li>
+        <li class="store" data-store="steam" data-name="Steam"><span><img class="badge" src="images/badges/steam-white@2x.png" width="166" height="50" alt="Coming soon on Steam"><small aria-hidden="true">Coming soon</small></span></li>
+        <li class="store" data-store="epic" data-name="the Epic Games Store"><span><img class="badge" src="images/badges/epic-games-store-white.svg" width="140" height="50" alt="Coming soon on the Epic Games Store"><small aria-hidden="true">Coming soon</small></span></li>
+        <li class="store" data-store="xbox" data-name="Xbox"><span><b class="badge-text">Xbox</b><small>Coming soon</small></span></li>
       </ul>
     </div>
   </header>
@@ -134,7 +136,10 @@
         <p class="lead">Six very capable, very dramatic pilots and one captain who has no time for any of this.</p>
         <ul class="squad">
           <li class="pilot lead-pilot" style="--c:#ff9439">
-            <img src="images/squad/boone.webp" width="480" height="480" loading="lazy" decoding="async" alt="Boone: red-bearded, steady-eyed, in an armoured flight suit with orange plates">
+            <div class="scene">
+              <picture><source type="image/webp" srcset="images/squad/scene-boone.webp"><img class="scene-bg" src="images/squad/scene-boone.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Boone's orange mech firing to the right through rain, lightning and smoke"></picture>
+              <img class="figure" src="images/squad/boone.webp" width="800" height="762" loading="lazy" decoding="async" alt="Boone: red-bearded, steady-eyed, in an armoured flight suit with orange plates">
+            </div>
             <div class="pilot-body">
               <h3>Boone</h3>
               <p class="role">Lead pilot &middot; orange</p>
@@ -142,7 +147,10 @@
             </div>
           </li>
           <li class="pilot" style="--c:#77ebff">
-            <img src="images/squad/rocky.webp" width="480" height="480" loading="lazy" decoding="async" alt="Captain Rocky: silver-haired, scarred and unimpressed, in a long leather coat over her armour">
+            <div class="scene">
+              <picture><source type="image/webp" srcset="images/squad/scene-rocky.webp"><img class="scene-bg" src="images/squad/scene-rocky.jpg" width="960" height="600" loading="lazy" decoding="async" alt="The bridge: consoles and rain-streaked windows over the battlefield"></picture>
+              <img class="figure" src="images/squad/rocky.webp" width="560" height="533" loading="lazy" decoding="async" alt="Captain Rocky: silver-haired, scarred and unimpressed, in a long leather coat over her armour">
+            </div>
             <div class="pilot-body">
               <h3>Captain Rocky</h3>
               <p class="role">Commander &middot; the bridge</p>
@@ -150,7 +158,10 @@
             </div>
           </li>
           <li class="pilot" style="--c:#ff5a4d">
-            <img src="images/squad/mateo.webp" width="480" height="480" loading="lazy" decoding="async" alt="Mateo: dark-haired with a trimmed beard and an intense stare, in a suit with red plates">
+            <div class="scene">
+              <picture><source type="image/webp" srcset="images/squad/scene-mateo.webp"><img class="scene-bg" src="images/squad/scene-mateo.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Mateo's red mech bursting out of an explosion"></picture>
+              <img class="figure" src="images/squad/mateo.webp" width="560" height="533" loading="lazy" decoding="async" alt="Mateo: dark-haired with a trimmed beard and an intense stare, in a suit with red plates">
+            </div>
             <div class="pilot-body">
               <h3>Mateo</h3>
               <p class="role">Pilot &middot; red</p>
@@ -158,7 +169,10 @@
             </div>
           </li>
           <li class="pilot" style="--c:#ffd23f">
-            <img src="images/squad/nico.webp" width="480" height="480" loading="lazy" decoding="async" alt="Nico: full black beard, one eyebrow slightly raised, in a suit with yellow plates">
+            <div class="scene">
+              <picture><source type="image/webp" srcset="images/squad/scene-nico.webp"><img class="scene-bg" src="images/squad/scene-nico.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Nico's yellow mech sniping across a wet, neon-lit deck"></picture>
+              <img class="figure" src="images/squad/nico.webp" width="560" height="533" loading="lazy" decoding="async" alt="Nico: full black beard, one eyebrow slightly raised, in a suit with yellow plates">
+            </div>
             <div class="pilot-body">
               <h3>Nico</h3>
               <p class="role">Pilot &middot; yellow</p>
@@ -166,7 +180,10 @@
             </div>
           </li>
           <li class="pilot" style="--c:#5fd96a">
-            <img src="images/squad/tyler.webp" width="480" height="480" loading="lazy" decoding="async" alt="Tyler: tousled hair and glasses, looking slightly worried, in a suit with green plates">
+            <div class="scene fig-right">
+              <picture><source type="image/webp" srcset="images/squad/scene-tyler.webp"><img class="scene-bg" src="images/squad/scene-tyler.jpg" width="960" height="600" loading="lazy" decoding="async" alt="The hangar, with the squad's mechs hanging in their repair frames"></picture>
+              <img class="figure" src="images/squad/tyler.webp" width="560" height="533" loading="lazy" decoding="async" alt="Tyler: tousled hair and glasses, looking slightly worried, in a suit with green plates">
+            </div>
             <div class="pilot-body">
               <h3>Tyler</h3>
               <p class="role">Mechanic &middot; green</p>
@@ -174,7 +191,10 @@
             </div>
           </li>
           <li class="pilot" style="--c:#f1f4f6">
-            <img src="images/squad/wes.webp" width="480" height="480" loading="lazy" decoding="async" alt="Wes: weathered and grey-stubbled, calm, in a suit with white plates">
+            <div class="scene">
+              <picture><source type="image/webp" srcset="images/squad/scene-wes.webp"><img class="scene-bg" src="images/squad/scene-wes.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Wes's white mech holding a cyan shield dome in front of the reactor"></picture>
+              <img class="figure" src="images/squad/wes.webp" width="560" height="533" loading="lazy" decoding="async" alt="Wes: weathered and grey-stubbled, calm, in a suit with white plates">
+            </div>
             <div class="pilot-body">
               <h3>Wes</h3>
               <p class="role">The old hand &middot; white</p>
@@ -182,7 +202,10 @@
             </div>
           </li>
           <li class="pilot" style="--c:#4f9dff">
-            <img src="images/squad/zane.webp" width="480" height="480" loading="lazy" decoding="async" alt="Zane: close-cropped hair and a serious, confident look, in a suit with blue plates">
+            <div class="scene">
+              <picture><source type="image/webp" srcset="images/squad/scene-zane.webp"><img class="scene-bg" src="images/squad/scene-zane.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Zane's blue mech in a mid-air leap as a spider tank explodes below"></picture>
+              <img class="figure" src="images/squad/zane.webp" width="560" height="533" loading="lazy" decoding="async" alt="Zane: close-cropped hair and a serious, confident look, in a suit with blue plates">
+            </div>
             <div class="pilot-body">
               <h3>Zane</h3>
               <p class="role">The rival &middot; blue</p>
@@ -295,9 +318,9 @@
         <h2 id="platforms-title">Coming soon</h2>
         <p class="lead">Macho Mechs is coming to PC on Steam and the Epic Games Store, and to Xbox.</p>
         <ul class="stores" aria-label="Stores">
-          <li class="store" data-store="steam"><span><b>Steam</b><small>Coming soon</small></span></li>
-          <li class="store" data-store="epic"><span><b>Epic Games Store</b><small>Coming soon</small></span></li>
-          <li class="store" data-store="xbox"><span><b>Xbox</b><small>Coming soon</small></span></li>
+          <li class="store" data-store="steam" data-name="Steam"><span><img class="badge" src="images/badges/steam-white@2x.png" width="166" height="50" alt="Coming soon on Steam"><small aria-hidden="true">Coming soon</small></span></li>
+          <li class="store" data-store="epic" data-name="the Epic Games Store"><span><img class="badge" src="images/badges/epic-games-store-white.svg" width="140" height="50" alt="Coming soon on the Epic Games Store"><small aria-hidden="true">Coming soon</small></span></li>
+          <li class="store" data-store="xbox" data-name="Xbox"><span><b class="badge-text">Xbox</b><small>Coming soon</small></span></li>
         </ul>
         <ul class="platform-notes">
           <li><strong>Built for controllers.</strong></li>
@@ -318,6 +341,9 @@
         <a href="https://tacotruckgames.com/">Taco Truck Games</a>
       </nav>
       <p>&copy; 2026 Taco Truck Games</p>
+      <p class="trademarks">&copy;2024 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries. All rights reserved.
+        Epic, Epic Games, Epic Games Store, the Epic Games Store logo, and Epic Online Services are trademarks and/or registered trademarks of Epic Games. All other trademarks are the property of their respective owners.
+        Xbox is a trademark of the Microsoft group of companies.</p>
       <p>This site uses no cookies, no analytics and no trackers.</p>
     </div>
   </footer>

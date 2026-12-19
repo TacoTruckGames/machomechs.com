@@ -202,12 +202,14 @@ section { padding: 72px 0; }
   list-style: none;
   padding: 0;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  max-width: 640px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  max-width: 760px;
 }
-@media (min-width: 720px) { .stores { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Every button is the same size, so any number of them sits centred in the row. */
+.store { flex: 0 0 220px; max-width: 100%; }
 
 .store > a,
 .store > span {
@@ -215,9 +217,10 @@ section { padding: 72px 0; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 14px;
   height: 100%;
-  min-height: 62px;
-  padding: 10px 12px;
+  /* 18px all round is more than the clear space Valve asks for (the crank diameter) at a 50px logo. */
+  padding: 18px 18px 14px;
   text-align: center;
   border-radius: 14px;
   text-decoration: none;
@@ -226,22 +229,30 @@ section { padding: 72px 0; }
   background: rgba(18, 3, 32, 0.78);
   color: var(--text);
 }
-.store b { font-size: 1.02rem; }
+/* Store logos share one height (Valve's on-screen minimum is 50px). Never stretched: width follows the artwork. */
+.store .badge { display: block; height: 50px; width: auto; max-width: none; }
+.store .badge-text {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
 .store small {
-  margin-top: 3px;
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--pink-2);
 }
 .store > a {
-  background: linear-gradient(135deg, var(--pink), var(--purple));
-  border-color: transparent;
-  color: #fff;
+  border-color: rgba(255, 138, 214, 0.8);
   box-shadow: 0 0 22px rgba(255, 63, 180, 0.45);
 }
 .store > a small { color: #fff; }
-.store > a:hover { filter: brightness(1.1); color: #fff; }
+.store > a:hover { background: rgba(48, 8, 72, 0.9); color: #fff; }
+
+.footer .trademarks { max-width: 760px; margin: 0 auto 10px; font-size: 0.72rem; line-height: 1.5; opacity: 0.8; }
 
 /* ── What it is ───────────────────────────────────── */
 
@@ -277,21 +288,80 @@ section { padding: 72px 0; }
   grid-template-columns: 1fr;
 }
 @media (min-width: 560px) { .squad { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 980px) { .squad { grid-template-columns: repeat(4, 1fr); } }
+/* Wide screens: Boone gets the whole first row, the other six sit three and three. */
+@media (min-width: 980px) { .squad { grid-template-columns: repeat(3, 1fr); } }
 
 .pilot {
   --c: var(--pink);
   position: relative;
+  display: flex;
+  flex-direction: column;
   border-radius: var(--radius);
   overflow: hidden;
-  background:
-    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--c) 38%, transparent), transparent 70%),
-    var(--bg-2);
+  background: var(--bg-2);
   border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
 }
-.pilot img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.pilot-body { padding: 14px 18px 20px; border-top: 3px solid var(--c); }
-.pilot h3 { margin: 0; color: var(--c); font-size: 1.6rem; }
+
+/* The pilot's mech in action (or their room) behind a cut-out of the pilot. */
+.scene {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  isolation: isolate;
+}
+.scene picture { position: absolute; inset: 0; }
+.scene .scene-bg { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+/* A little of the pilot's colour in the air on the figure's side, so the light seems to come from the scene. */
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(60% 75% at 22% 100%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.scene.fig-right::before { background: radial-gradient(60% 75% at 78% 100%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%); }
+.scene .figure {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: -4%;
+  height: 92%;
+  width: auto;
+  max-width: none;
+  filter: drop-shadow(0 0 14px rgba(8, 0, 16, 0.55));
+}
+.scene.fig-right .figure { left: auto; right: -4%; }
+/* Scrim: fades the bottom of the picture into the card, under the name. */
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 34%;
+  z-index: 3;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg-2) 92%, transparent) 78%, var(--bg-2));
+  pointer-events: none;
+}
+
+.pilot-body {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  margin-top: -34px;
+  padding: 0 18px 20px;
+}
+.pilot-body::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-bottom: 8px;
+  border-radius: 2px;
+  background: var(--c);
+  box-shadow: 0 0 10px var(--c);
+}
+.pilot h3 { margin: 0; color: var(--c); font-size: 1.6rem; text-shadow: 0 2px 10px rgba(8, 0, 16, 0.9); }
 .pilot .role {
   margin: 0 0 8px;
   font-size: 0.8rem;
@@ -302,40 +372,42 @@ section { padding: 72px 0; }
 .pilot p:last-child { margin: 0; color: var(--muted); font-size: 0.98rem; }
 
 @media (max-width: 559px) {
-  /* Phones: portrait beside the text, so seven cards do not become seven screens. */
-  .pilot { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: stretch; }
-  .pilot img { height: 100%; aspect-ratio: auto; min-height: 116px; object-position: 50% 15%; }
-  .pilot-body { border-top: 0; border-left: 3px solid var(--c); padding: 12px 14px 14px; }
+  /* Phones: a short strip of the scene with the pilot in it, then the text, so seven cards stay compact. */
+  .scene { aspect-ratio: 21 / 10; }
+  .scene .figure { height: 100%; left: -2%; }
+  .scene.fig-right .figure { right: -2%; }
+  .scene .scene-bg { object-position: 75% 40%; }
+  .scene.fig-right .scene-bg { object-position: 25% 40%; }
+  .pilot-body { margin-top: -26px; padding: 0 14px 14px; }
   .pilot h3 { font-size: 1.35rem; }
   .pilot p:last-child { font-size: 0.95rem; }
 }
 
 .pilot.lead-pilot { grid-column: 1 / -1; }
 @media (min-width: 560px) {
-  .pilot.lead-pilot { min-height: 300px; }
-  .pilot.lead-pilot img {
-    position: absolute;
-    top: 0; left: 0; bottom: 0;
-    width: 46%;
-    height: 100%;
-    aspect-ratio: auto;
-    object-fit: cover;
-    object-position: 50% 30%;
+  .pilot.lead-pilot .scene { aspect-ratio: 2 / 1; }
+  .pilot.lead-pilot h3 { font-size: 2.4rem; }
+  .pilot.lead-pilot p:last-child { font-size: 1.1rem; }
+}
+@media (min-width: 980px) {
+  .pilot.lead-pilot { flex-direction: row; }
+  .pilot.lead-pilot .scene { flex: 0 0 62%; aspect-ratio: 16 / 9.5; }
+  .pilot.lead-pilot .scene .scene-bg { object-position: 62% 50%; }
+  /* Fade the picture into the text column instead of under it. */
+  .pilot.lead-pilot .scene::after {
+    inset: 0 0 0 auto;
+    width: 12%;
+    height: auto;
+    background: linear-gradient(to right, transparent, var(--bg-2));
   }
   .pilot.lead-pilot .pilot-body {
-    margin-left: 46%;
-    min-height: 100%;
-    border-top: 0;
-    border-left: 3px solid var(--c);
-    padding: 26px 28px;
+    margin: 0 0 0 -20px;
+    padding: 28px 34px 28px 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
   }
-  .pilot.lead-pilot h3 { font-size: 2.4rem; }
-  .pilot.lead-pilot p:last-child { font-size: 1.1rem; }
 }
-@media (min-width: 980px) { .pilot.lead-pilot { grid-column: span 2; } }
 
 .squad-note { margin: 24px 0 0; color: var(--dim); font-size: 0.95rem; }
 

@@ -15,16 +15,20 @@ var STORE_LINKS = {
 (function () {
   "use strict";
 
-  /* Store buttons: <li class="store" data-store="steam"><span><b>Steam</b><small>Coming soon</small></span></li> */
+  /* Store buttons: <li class="store" data-store="steam" data-name="Steam"><span><img class="badge" alt="Coming soon on Steam"><small>Coming soon</small></span></li>
+     With a URL set, the whole badge becomes the link and "Coming soon" becomes the label. */
   document.querySelectorAll(".store[data-store]").forEach(function (li) {
     var cfg = STORE_LINKS[li.getAttribute("data-store")];
     var span = li.querySelector("span");
     if (!cfg || !cfg.url || !span) return;
+    var label = cfg.label || "Get it";
     var a = document.createElement("a");
     a.href = cfg.url;
     a.rel = "noopener";
     a.innerHTML = span.innerHTML;
-    a.querySelector("small").textContent = cfg.label || "Get it";
+    a.querySelector("small").textContent = label;
+    var img = a.querySelector("img");
+    if (img) img.alt = label + " on " + (li.getAttribute("data-name") || "");
     li.replaceChild(a, span);
   });
 
