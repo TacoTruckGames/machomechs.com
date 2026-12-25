@@ -1,4 +1,7 @@
-/* Macho Mechs: machomechs.com. Plain CSS, no build step, system fonts only. */
+/* Macho Mechs: machomechs.com. Plain CSS, no build step. Headings use Rajdhani, the game's own typeface (fonts/, SIL OFL). */
+
+@font-face { font-family: Rajdhani; src: url("../fonts/Rajdhani-Bold.woff2") format("woff2"); font-weight: 700 800; font-display: swap; }
+@font-face { font-family: Rajdhani; src: url("../fonts/Rajdhani-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
 
 :root {
   --bg: #120320;
@@ -17,7 +20,7 @@
   --orange: #ff9439;
   --radius: 16px;
   --wrap: 1120px;
-  --display: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  --display: Rajdhani, "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
   --body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color-scheme: dark;
 }
@@ -557,7 +560,7 @@ section { padding: 72px 0; }
   position: absolute; inset: 0; z-index: -1;
   background:
     linear-gradient(180deg, rgba(18, 3, 32, 0.6), var(--bg)),
-    url("../images/hero-960.webp") center 30% / cover no-repeat;
+    url("../images/scenes/walkout/plate-s.webp") center 60% / cover no-repeat;
   opacity: 0.6;
 }
 .page-header .logo-link { display: inline-block; }

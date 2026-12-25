@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="nojs">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://machomechs.com/images/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Macho Mechs logo in pink neon over Boone and a rival in an ivory coat, face to face in the rain, the squad and their mechs behind them">
+  <meta property="og:image:alt" content="The Macho Mechs logo in pink neon over two huge mechs, one orange and one ivory, forehead to forehead in a violet storm">
   <meta property="og:url" content="https://machomechs.com/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Macho Mechs: Hold the reactor. Guard your heart.">
@@ -23,8 +23,10 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <link rel="preload" as="image" href="images/hero-1600.webp" imagesrcset="images/hero-960.webp 960w, images/hero-1600.webp 1600w, images/hero-1920.webp 1920w" imagesizes="100vw" type="image/webp">
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="preload" as="image" href="images/scenes/walkout/plate-s.webp" type="image/webp">
+  <link rel="preload" as="font" href="fonts/Rajdhani-Bold.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=4">
+  <link rel="stylesheet" href="css/home.css?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,7 +34,7 @@
     "name": "Macho Mechs",
     "url": "https://machomechs.com/",
     "image": "https://machomechs.com/images/og.jpg",
-    "description": "A twin-stick mech arena shooter wrapped in a fully voiced gay telenovela.",
+    "description": "A twin-stick mech arena shooter wrapped in a fully voiced gay telenovela. 18 episodes, 18 bosses.",
     "genre": ["Action", "Arcade", "Twin-stick shooter"],
     "gamePlatform": ["PC", "Xbox"],
     "playMode": "SinglePlayer",
@@ -42,289 +44,172 @@
   }
   </script>
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Hero -->
-  <header class="hero">
-    <picture class="hero-art">
-      <source type="image/webp" srcset="images/hero-960.webp 960w, images/hero-1600.webp 1600w, images/hero-1920.webp 1920w" sizes="100vw">
-      <img src="images/hero-1600.jpg" width="1600" height="893" alt="" fetchpriority="high">
-    </picture>
-    <div class="wrap hero-inner">
-      <h1>
-        <img class="hero-logo" src="images/logo-640.webp" srcset="images/logo-640.webp 640w, images/logo-1024.webp 1024w" sizes="(max-width: 640px) 88vw, 560px" width="1024" height="558" alt="Macho Mechs">
-      </h1>
-      <p class="tagline"><span>Hold the reactor.</span> <span>Guard your heart.</span></p>
-      <p class="pitch">A twin-stick mech shooter wrapped in a fully voiced gay telenovela. 18 episodes. 18 bosses. Bigger feelings.</p>
-      <ul class="chips" aria-label="At a glance">
-        <li>Coming soon</li>
-        <li class="with-icon"><svg class="pad-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7 5.5h10c2.6 0 4.2 1.700 4.800 4.300l1 5.200c.4 2-.8 3.500-2.500 3.500-1.100 0-1.900-.5-2.600-1.400L16.200 15H7.800l-1.500 2.100C5.600 18 4.800 18.500 3.700 18.500 2 18.500.8 17 1.200 15l1-5.200C2.800 7.200 4.400 5.500 7 5.500zM5.5 9.6a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0zM13.299999999999999 12.2a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0zM16.900000000000002 8.2a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0zM16.900000000000002 11a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0zM15.5 9.6a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0zM18.3 9.6a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0zM9.300 11.300h1.200v.9h.9v1.200h-.9v.9H9.300v-.9h-.9v-1.200h.9z"/></svg>Full Controller Support</li>
-      </ul>
-      <!-- Store buttons: set the URLs in js/site.js (STORE_LINKS); these stay "Coming soon" until then.
-           Logos are the stores' own artwork (Valve, Epic): do not recolour, stretch or crop them, and keep the padding around them.
-           Xbox stays a text button until the official Xbox artwork comes from the Xbox Game Dev Portal. -->
-      <ul class="stores" aria-label="Stores">
-        <li class="store" data-store="steam" data-name="Steam"><span><img class="badge" src="images/badges/badge_steam.png" width="149" height="50" alt="Coming soon on Steam"><small aria-hidden="true">Coming soon</small></span></li>
-        <li class="store" data-store="epic" data-name="the Epic Games Store"><span><img class="badge" src="images/badges/epic-games-store-white.svg" width="140" height="50" alt="Coming soon on the Epic Games Store"><small aria-hidden="true">Coming soon</small></span></li>
-        <li class="store" data-store="xbox" data-name="Xbox"><span><b class="badge-text">Xbox</b><small>Coming soon</small></span></li>
-      </ul>
+  <div class="bar">
+    <a href="#top" aria-label="Macho Mechs: top of the page"><img src="images/logo-640.webp" width="1024" height="558" alt=""></a>
+    <nav aria-label="On this page"><a href="#trailer">Trailer</a><a href="#squad">Squad</a><a href="#episodes">Episodes</a><a href="#bosses">Bosses</a><a href="#stores">Stores</a></nav>
+    <button class="tune" type="button" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b></i>Theme song</button>
+  </div>
+
+  <header class="live hero2" id="top" data-scene="walkout">
+    <div class="pin"><div class="world" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><div class="flash"></div><div class="sheet"></div>
+      <div class="say">
+        <h1><img src="images/logo-1024.webp" srcset="images/logo-640.webp 640w, images/logo-1024.webp 1024w" sizes="(max-width: 860px) 74vw, 640px" width="1024" height="558" alt="Macho Mechs" fetchpriority="high"></h1>
+        <p class="line">Hold the reactor.<br>Guard your heart.</p>
+        <p class="lead">A twin-stick mech shooter wrapped in a fully voiced gay telenovela.</p>
+        <a class="go" href="#trailer" data-play><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 1l15 9-15 9z"/></svg>Watch the trailer</a>
+        <p class="soon">Coming soon to Steam, Epic Games Store and Xbox</p>
+      </div>
     </div>
   </header>
 
   <main id="main">
 
-    <!-- What it is -->
-    <section class="what" aria-labelledby="what-title">
-      <div class="wrap">
-        <span class="kicker">Previously, on Macho Mechs</span>
-        <h2 id="what-title" class="two-line"><span>Fight. Upgrade.</span> <span>Feel things.</span></h2>
-        <p class="lead">The Straights are at the gate. The reactor is all that stands between them and the city. And somebody on your squad just said something on an open channel that he can never take back.</p>
-        <div class="pillars">
-          <article class="pillar">
-            <picture>
-              <source type="image/webp" srcset="images/feature-fight-2.webp">
-              <img src="images/feature-fight-2.jpg" width="960" height="540" alt="Screenshot: wave 6 on the Reactor Deck, an explosion tearing into a formation of red robots">
-            </picture>
-            <div class="pillar-body">
-              <h3>Fight</h3>
-              <ul>
-                <li>Tight twin-stick combat: move with one stick, aim and fire with the other.</li>
-                <li>Dash through fire, drop bombs, hold the line wave after wave.</li>
-                <li>18 stages, each with its own shape, light and hazards.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="pillar">
-            <picture>
-              <source type="image/webp" srcset="images/feature-upgrade-2.webp">
-              <img src="images/feature-upgrade-2.jpg" width="960" height="540" alt="Screenshot: the upgrade shop after wave 4, offering Thicker Plating, Scatter Cannon and Power Cells, with Reroll and Install buttons">
-            </picture>
-            <div class="pillar-body">
-              <h3>Upgrade</h3>
-              <ul>
-                <li>Spend what you earn between waves in the hangar shop.</li>
-                <li>Build your mech your way: firepower, shields, dash, cooldowns.</li>
-                <li>A squadmate recommends every upgrade, with feeling.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="pillar">
-            <picture>
-              <source type="image/webp" srcset="images/feature-feel-2.webp">
-              <img src="images/feature-feel-2.jpg" width="960" height="540" alt="Screenshot: a split-screen cutscene, Mateo on one side and Zane on the other, Zane saying &quot;Her name is Jennifer.&quot;">
-            </picture>
-            <div class="pillar-body">
-              <h3>Feel things</h3>
-              <ul>
-                <li>18 fully voiced episodes in three chapters: The Altar, The Widower and The Sun.</li>
-                <li>A cast of pilots, each with his own cockpit, colours and secrets.</li>
-                <li>Choose Boone's replies. The squad remembers.</li>
-                <li>Anime staging, telenovela timing: split screens, dramatic zooms, thunder at exactly the wrong moment.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
+    <section class="cinema" id="trailer" aria-label="Trailer">
+      <div class="screen">
+        <video src="video/trailer.mp4" poster="images/story/battle.webp" preload="none" playsinline width="1280" height="720" aria-label="Macho Mechs trailer, 72 seconds"></video>
+        <button class="play" type="button" data-play><span><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#ff3fb4" d="M14 4h82L86 96H4z"/><path fill="#fff" d="M38 28l34 22-34 22z"/></svg>Watch the trailer</span></button>
       </div>
     </section>
 
-    <!-- Meet the squad -->
-    <section class="band" aria-labelledby="squad-title">
-      <div class="wrap">
-        <span class="kicker">Macho Squadron</span>
+    <section class="split" aria-label="Big bosses, bigger feelings">
+      <div class="a"><video data-src="video/split.mp4" poster="video/split.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div class="shade"></div>
+        <div class="txt"><h2>Big bosses.</h2><p>Move with one stick, aim and fire with the other. Dash through fire, drop bombs, and hold the line wave after wave.</p></div></div>
+      <div class="b"><img class="art" src="images/story/hologram.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Boone on the bridge points an accusing finger at a glowing hologram of a man blowing a kiss"><div class="shade"></div>
+        <div class="txt"><h2>Bigger feelings.</h2><p>Split screens, dramatic zooms, and thunder at exactly the wrong moment.</p></div></div>
+      <div class="slash"></div>
+    </section>
+
+    <section class="live clash" data-scene="grapple" aria-labelledby="clash-title">
+      <div class="pin"><div class="world" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><div class="flash"></div><div class="sheet"></div>
+        <div class="say"><h2 id="clash-title">The Straights are at the gate.</h2>
+          <p class="lead">The reactor is all that stands between them and the city. And somebody on your squad just said something on an open channel that he can never take back.</p></div>
+      </div>
+    </section>
+
+    <section class="reply" aria-labelledby="reply-title">
+      <div class="stagebox" data-on="">
+        <div class="half l"><img class="bg" src="images/squad/scene-rocky.webp" alt="" loading="lazy" decoding="async"><img class="who" src="images/squad/rocky.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="half r"><img class="bg" src="images/squad/scene-tyler.webp" alt="" loading="lazy" decoding="async"><img class="who" src="images/squad/boone.webp" alt="" loading="lazy" decoding="async"></div>
+        <div class="talk"><div class="wide">
+          <div><h2 id="reply-title">What does Boone say?</h2>
+            <p class="sub" aria-live="polite"><b>Captain Rocky</b><span>Any questions?</span></p></div>
+          <div class="opts" role="group" aria-label="Boone's reply, with sound">
+            <button type="button" aria-pressed="false" data-say="a">&ldquo;No, Captain.&rdquo;</button>
+            <button type="button" aria-pressed="false" data-say="b">&ldquo;What happens if the core falls?&rdquo;</button>
+            <button type="button" aria-pressed="false" data-say="c">&ldquo;Anyone want to shake on it?&rdquo;</button>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="squad2" id="squad" aria-labelledby="squad-title">
+      <img class="place" src="images/squad/place/boone.webp" alt="" loading="lazy" decoding="async">
+      <div class="wide">
         <h2 id="squad-title">Meet the squad</h2>
-        <p class="lead">Six very capable, very dramatic pilots and one captain who has no time for any of this.</p>
-        <ul class="squad">
-          <li class="pilot lead-pilot" style="--c:#ff9439">
-            <div class="scene">
-              <picture><source type="image/webp" srcset="images/squad/scene-boone.webp"><img class="scene-bg" src="images/squad/scene-boone.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="Boone's orange mech firing to the right through rain, lightning and smoke"></picture>
-              <img class="figure" src="images/squad/boone.webp" width="800" height="762" loading="lazy" decoding="async" alt="Boone: red-bearded, steady-eyed, in an armoured flight suit with orange plates">
-            </div>
-            <div class="pilot-body">
-              <h3>Boone</h3>
-              <p class="role">Lead pilot &middot; orange</p>
-              <p>Big heart, loyal, talks to everyone. He holds the core: the last line in front of the reactor. The captain has asked him, specifically, not to answer the enemy if they call.</p>
-            </div>
-          </li>
-          <li class="pilot" style="--c:#77ebff">
-            <div class="scene">
-              <picture><source type="image/webp" srcset="images/squad/scene-rocky.webp"><img class="scene-bg" src="images/squad/scene-rocky.jpg" width="960" height="600" loading="lazy" decoding="async" alt="The bridge: consoles and rain-streaked windows over the battlefield"></picture>
-              <img class="figure" src="images/squad/rocky.webp" width="560" height="533" loading="lazy" decoding="async" alt="Captain Rocky: silver-haired, scarred and unimpressed, in a long leather coat over her armour">
-            </div>
-            <div class="pilot-body">
-              <h3>Captain Rocky</h3>
-              <p class="role">Commander &middot; the bridge</p>
-              <p>Terse, exact, always right. Never jokes. &ldquo;Come back in one piece. That's an order, not a feeling.&rdquo;</p>
-            </div>
-          </li>
-          <li class="pilot" style="--c:#ff5a4d">
-            <div class="scene">
-              <picture><source type="image/webp" srcset="images/squad/scene-mateo.webp"><img class="scene-bg" src="images/squad/scene-mateo.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Mateo's red mech bursting out of an explosion"></picture>
-              <img class="figure" src="images/squad/mateo.webp" width="560" height="533" loading="lazy" decoding="async" alt="Mateo: dark-haired with a trimmed beard and an intense stare, in a suit with red plates">
-            </div>
-            <div class="pilot-body">
-              <h3>Mateo</h3>
-              <p class="role">Pilot &middot; red</p>
-              <p>Hot-headed, argues with orders, heart permanently on his sleeve. Keeps very careful count of everything Zane does. For competitive reasons.</p>
-            </div>
-          </li>
-          <li class="pilot" style="--c:#ffd23f">
-            <div class="scene">
-              <picture><source type="image/webp" srcset="images/squad/scene-nico.webp"><img class="scene-bg" src="images/squad/scene-nico.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Nico's yellow mech sniping across a wet, neon-lit deck"></picture>
-              <img class="figure" src="images/squad/nico.webp" width="560" height="533" loading="lazy" decoding="async" alt="Nico: full black beard, one eyebrow slightly raised, in a suit with yellow plates">
-            </div>
-            <div class="pilot-body">
-              <h3>Nico</h3>
-              <p class="role">Pilot &middot; yellow</p>
-              <p>Deadpan. Says the thing everyone else is avoiding, flatly, on an open channel.</p>
-            </div>
-          </li>
-          <li class="pilot" style="--c:#5fd96a">
-            <div class="scene fig-right">
-              <picture><source type="image/webp" srcset="images/squad/scene-tyler.webp"><img class="scene-bg" src="images/squad/scene-tyler.jpg" width="960" height="600" loading="lazy" decoding="async" alt="The hangar, with the squad's mechs hanging in their repair frames"></picture>
-              <img class="figure" src="images/squad/tyler.webp" width="560" height="533" loading="lazy" decoding="async" alt="Tyler: tousled hair and glasses, looking slightly worried, in a suit with green plates">
-            </div>
-            <div class="pilot-body">
-              <h3>Tyler</h3>
-              <p class="role">Mechanic &middot; green</p>
-              <p>Nervous, brilliant, talks too fast. Keeps all six mechs running. Logs everything. Everything.</p>
-            </div>
-          </li>
-          <li class="pilot" style="--c:#f1f4f6">
-            <div class="scene">
-              <picture><source type="image/webp" srcset="images/squad/scene-wes.webp"><img class="scene-bg" src="images/squad/scene-wes.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Wes's white mech holding a cyan shield dome in front of the reactor"></picture>
-              <img class="figure" src="images/squad/wes.webp" width="560" height="533" loading="lazy" decoding="async" alt="Wes: weathered and grey-stubbled, calm, in a suit with white plates">
-            </div>
-            <div class="pilot-body">
-              <h3>Wes</h3>
-              <p class="role">The old hand &middot; white</p>
-              <p>Calm, kind, has seen it all. Keeps the peace. &ldquo;Save the tension for the battlefield.&rdquo;</p>
-            </div>
-          </li>
-          <li class="pilot" style="--c:#4f9dff">
-            <div class="scene">
-              <picture><source type="image/webp" srcset="images/squad/scene-zane.webp"><img class="scene-bg" src="images/squad/scene-zane.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Zane's blue mech in a mid-air leap as a spider tank explodes below"></picture>
-              <img class="figure" src="images/squad/zane.webp" width="560" height="533" loading="lazy" decoding="async" alt="Zane: close-cropped hair and a serious, confident look, in a suit with blue plates">
-            </div>
-            <div class="pilot-body">
-              <h3>Zane</h3>
-              <p class="role">The rival &middot; blue</p>
-              <p>Golden boy, best numbers on the squad, must win everything. Has a girlfriend in Port Verde. Her name is Jennifer. Probably.</p>
-            </div>
-          </li>
-        </ul>
+        <div class="bay"><img class="mech" src="images/mechs/hero.webp" alt="" loading="lazy" decoding="async"><img class="man" src="images/squad/boone.webp" alt="" loading="lazy" decoding="async">
+          <div class="bio" aria-live="polite"><h3>Boone</h3><p class="role">Lead pilot, orange</p><p>Big heart, loyal, talks to everyone. He holds the core: the last line in front of the reactor. The captain has asked him, specifically, not to answer the enemy if they call.</p></div></div>
+      </div>
+      <div class="roster" role="group" aria-label="Choose a pilot">
+        <button type="button" aria-pressed="true" style="--p:#ff9439;background-image:url('images/squad/place/boone-s.webp')" data-id="boone" data-name="Boone" data-role="Lead pilot, orange" data-mech="hero" data-c="#ff9439" data-text="Big heart, loyal, talks to everyone. He holds the core: the last line in front of the reactor. The captain has asked him, specifically, not to answer the enemy if they call."><img src="images/squad/boone.webp" alt="" loading="lazy" decoding="async"><span>Boone</span></button>
+        <button type="button" aria-pressed="false" style="--p:#77ebff;background-image:url('images/squad/place/rocky-s.webp')" data-id="rocky" data-name="Rocky" data-role="Commander, the bridge" data-mech="" data-c="#77ebff" data-text="Terse, exact, always right. Never jokes. “Come back in one piece. That&#x27;s an order, not a feeling.”"><img src="images/squad/rocky.webp" alt="" loading="lazy" decoding="async"><span>Rocky</span></button>
+        <button type="button" aria-pressed="false" style="--p:#ff5a4d;background-image:url('images/squad/place/mateo-s.webp')" data-id="mateo" data-name="Mateo" data-role="Pilot, red" data-mech="red" data-c="#ff5a4d" data-text="Hot-headed, argues with orders, heart permanently on his sleeve. Keeps very careful count of everything Zane does. For competitive reasons."><img src="images/squad/mateo.webp" alt="" loading="lazy" decoding="async"><span>Mateo</span></button>
+        <button type="button" aria-pressed="false" style="--p:#4f9dff;background-image:url('images/squad/place/zane-s.webp')" data-id="zane" data-name="Zane" data-role="The rival, blue" data-mech="blue" data-c="#4f9dff" data-text="Golden boy, best numbers on the squad, must win everything. Has a girlfriend in Port Verde. Her name is Jennifer. Probably."><img src="images/squad/zane.webp" alt="" loading="lazy" decoding="async"><span>Zane</span></button>
+        <button type="button" aria-pressed="false" style="--p:#ffd23f;background-image:url('images/squad/place/nico-s.webp')" data-id="nico" data-name="Nico" data-role="Pilot, yellow" data-mech="yellow" data-c="#ffd23f" data-text="Deadpan. Says the thing everyone else is avoiding, flatly, on an open channel."><img src="images/squad/nico.webp" alt="" loading="lazy" decoding="async"><span>Nico</span></button>
+        <button type="button" aria-pressed="false" style="--p:#f1f4f6;background-image:url('images/squad/place/wes-s.webp')" data-id="wes" data-name="Wes" data-role="The old hand, white" data-mech="white" data-c="#f1f4f6" data-text="Calm, kind, has seen it all. Keeps the peace. “Save the tension for the battlefield.”"><img src="images/squad/wes.webp" alt="" loading="lazy" decoding="async"><span>Wes</span></button>
+        <button type="button" aria-pressed="false" style="--p:#5fd96a;background-image:url('images/squad/place/tyler-s.webp')" data-id="tyler" data-name="Tyler" data-role="Mechanic, green" data-mech="" data-c="#5fd96a" data-text="Nervous, brilliant, talks too fast. Keeps all six mechs running. Logs everything. Everything."><img src="images/squad/tyler.webp" alt="" loading="lazy" decoding="async"><span>Tyler</span></button>
       </div>
     </section>
 
-    <!-- Bosses -->
-    <section class="bosses" aria-labelledby="bosses-title">
-      <picture class="bosses-art">
-        <source type="image/webp" srcset="images/boss-fight-960.webp 960w, images/boss-fight-1600.webp 1600w" sizes="100vw">
-        <img src="images/boss-fight-1600.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="">
-      </picture>
-      <div class="wrap">
-        <span class="kicker">The Straights brought friends</span>
-        <h2 id="bosses-title">18 enormous bosses</h2>
-        <p class="lead">The Straights are a robot army that marches in perfect waves of ten and never breaks formation. At the end of each episode, something much bigger breaks it for them. Meet the first three.</p>
-        <ul class="boss-list">
-          <li class="boss">
-            <p class="stage">Episode 1 &middot; the Reactor Deck</p>
-            <h3>BIG UNIT</h3>
-            <p>A huge dark hull with a glowing red end, and it comes barreling in through the north gate. The captain's advice: don't let its size distract you.</p>
-          </li>
-          <li class="boss">
-            <p class="stage">Episode 2 &middot; the Turbine Hall</p>
-            <h3>LONG SHAFT</h3>
-            <p>Drills up through the floor and is only ever partly in the room. Hit the segment that glows red. Tyler says so.</p>
-          </li>
-          <li class="boss">
-            <p class="stage">Episode 3 &middot; the Crucible</p>
-            <h3>TOTAL TOP</h3>
-            <p>It spins. Its armour only opens when it wobbles. You will have to make it wobble.</p>
-          </li>
-        </ul>
+    <section class="season" id="episodes" aria-labelledby="season-title">
+      <div class="wide top"><h2 id="season-title">18 episodes.<br>Zero chill.</h2>
+        <div class="chap" role="group" aria-label="Chapters"><button type="button" aria-pressed="true">The Altar</button><button type="button" aria-pressed="false">The Widower</button><button type="button" aria-pressed="false">The Sun</button></div></div>
+      <ul class="reel" tabindex="0" aria-label="The posters of all 18 episodes">
+        <li><img src="images/episodes/ep01.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 1, Just Guys Being Dudes"><p><b>Episode 1</b>Just Guys Being Dudes</p></li>
+        <li><img src="images/episodes/ep02.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 2, Feelings? In My Cockpit?"><p><b>Episode 2</b>Feelings? In My Cockpit?</p></li>
+        <li><img src="images/episodes/ep03.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 3, Dinner With the Enemy"><p><b>Episode 3</b>Dinner With the Enemy</p></li>
+        <li><img src="images/episodes/ep04.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 4, Out, Loud and Heavily Armed"><p><b>Episode 4</b>Out, Loud and Heavily Armed</p></li>
+        <li><img src="images/episodes/ep05.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 5, Mother Is Coming to Stay"><p><b>Episode 5</b>Mother Is Coming to Stay</p></li>
+        <li><img src="images/episodes/ep06.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 6, Everybody Falls"><p><b>Episode 6</b>Everybody Falls</p></li>
+        <li><img src="images/episodes/ep07.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 7, The Captain Does Not Cry"><p><b>Episode 7</b>The Captain Does Not Cry</p></li>
+        <li><img src="images/episodes/ep08.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 8, Yours, in Hiding"><p><b>Episode 8</b>Yours, in Hiding</p></li>
+        <li><img src="images/episodes/ep09.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 9, Academy Days"><p><b>Episode 9</b>Academy Days</p></li>
+        <li><img src="images/episodes/ep10.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 10, The First Husband"><p><b>Episode 10</b>The First Husband</p></li>
+        <li><img src="images/episodes/ep11.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 11, Tyler Gets a Mech"><p><b>Episode 11</b>Tyler Gets a Mech</p></li>
+        <li><img src="images/episodes/ep12.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 12, The Eye"><p><b>Episode 12</b>The Eye</p></li>
+        <li><img src="images/episodes/ep13.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 13, Sunburn"><p><b>Episode 13</b>Sunburn</p></li>
+        <li><img src="images/episodes/ep14.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 14, The Man Who Looks Like Wes"><p><b>Episode 14</b>The Man Who Looks Like Wes</p></li>
+        <li><img src="images/episodes/ep15.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 15, Speak Now"><p><b>Episode 15</b>Speak Now</p></li>
+        <li><img src="images/episodes/ep16.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 16, The Best Man"><p><b>Episode 16</b>The Best Man</p></li>
+        <li><img src="images/episodes/ep17.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 17, She Never Lost"><p><b>Episode 17</b>She Never Lost</p></li>
+        <li><img src="images/episodes/ep18.webp" width="720" height="960" loading="lazy" decoding="async" alt="Poster of Episode 18, Until Tomorrow"><p><b>Episode 18</b>Until Tomorrow</p></li>
+      </ul>
+    </section>
+
+    <section class="live army" id="bosses" data-scene="summit" aria-labelledby="army-title">
+      <div class="pin"><div class="world" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><div class="flash"></div><div class="sheet"></div>
+        <div class="say"><h2 id="army-title">18 enormous bosses</h2>
+          <p class="lead">The Straights are a robot army that marches in perfect waves of ten and never breaks formation. At the end of each episode, something much bigger breaks it for them.</p></div>
+      </div>
+    </section>
+    <section aria-label="The bosses">
+      <div class="roll names"><div><span>Big Unit</span><span>Long Shaft</span><span>Total Top</span><span>The Size Queen</span><span>Daddy Issues</span><span>The Plus One</span><span>Heavy Lifting</span><span>The Velvet Rope</span><span>Old School</span><span>Black Tie</span><span>The Full Package</span><span>The Big Blow</span><span>Clean Cut</span><span>Button Down</span><span>The Gag Order</span><span>Good Taste</span><span>The Last Word</span><span>The Tight Ship</span><span aria-hidden="true" style="display:contents"><span>Big Unit</span><span>Long Shaft</span><span>Total Top</span><span>The Size Queen</span><span>Daddy Issues</span><span>The Plus One</span><span>Heavy Lifting</span><span>The Velvet Rope</span><span>Old School</span><span>Black Tie</span><span>The Full Package</span><span>The Big Blow</span><span>Clean Cut</span><span>Button Down</span><span>The Gag Order</span><span>Good Taste</span><span>The Last Word</span><span>The Tight Ship</span></span></div></div>
+      <div class="wide fights">
+        <figure class="rise"><video data-src="video/boss01.mp4" poster="video/boss01.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><b>Big Unit</b>A huge dark hull with a glowing red end. The captain&#x27;s advice: don&#x27;t let its size distract you.</figcaption></figure>
+        <figure class="rise"><video data-src="video/boss02.mp4" poster="video/boss02.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><b>Long Shaft</b>Drills up through the floor and is only ever partly in the room. Hit the segment that glows red. Tyler says so.</figcaption></figure>
+        <figure class="rise"><video data-src="video/boss03.mp4" poster="video/boss03.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><b>Total Top</b>It spins. Its armour only opens when it wobbles. You will have to make it wobble.</figcaption></figure>
+        <figure class="rise"><video data-src="video/boss04.mp4" poster="video/boss04.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><b>The Size Queen</b>Waiting for you in Episode 4.</figcaption></figure>
+        <figure class="rise"><video data-src="video/boss08.mp4" poster="video/boss08.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><b>The Velvet Rope</b>Waiting for you in Episode 8.</figcaption></figure>
       </div>
     </section>
 
-    <!-- Screenshots -->
-    <section class="band" aria-labelledby="gallery-title">
-      <div class="wrap">
-        <span class="kicker">In the game</span>
-        <h2 id="gallery-title">Screenshots</h2>
-        <p class="lead">Captured from the game, with controller buttons on screen. Select one to see it full size.</p>
-        <!--
-          THE SCREENSHOT LIST. Pictures live in images/screens/ (full size, 1600 x 900 JPEG)
-          and images/screens/thumbs/ (640 x 360). To add one, copy an <li> block and point both
-          paths at the new files.
-        -->
-        <ul class="gallery">
-          <li><figure>
-            <a href="images/screens/boss-ep01-big-unit.jpg"><img src="images/screens/thumbs/boss-ep01-big-unit.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Screenshot: Boone's mech trades fire with BIG UNIT beside the glowing purple reactor core, the boss's health bar below"></a>
-            <figcaption>Screenshot: BIG UNIT on the Reactor Deck.</figcaption>
-          </figure></li>
-          <li><figure>
-            <a href="images/screens/fight-ep08-squad.jpg"><img src="images/screens/thumbs/fight-ep08-squad.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Screenshot: Boone fights on the cobbles of Port Verde beside a tram, with Norman the guard, Zane the marksman and Nico the demolition man; controller prompts for dash and bomb at the top"></a>
-            <figcaption>Screenshot: the squad at Port Verde.</figcaption>
-          </figure></li>
-          <li><figure>
-            <a href="images/screens/fight-ep01-power.jpg"><img src="images/screens/thumbs/fight-ep01-power.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Screenshot: wave 6 on the Reactor Deck, an explosion tearing into a tight formation of red robots, the power meter charged"></a>
-            <figcaption>Screenshot: power against a full formation.</figcaption>
-          </figure></li>
-          <li><figure>
-            <a href="images/screens/menu-upgrade-shop.jpg"><img src="images/screens/thumbs/menu-upgrade-shop.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Screenshot: the upgrade shop after wave 4: Thicker Plating, Scatter Cannon and Power Cells, with controller buttons for Reroll and Install"></a>
-            <figcaption>Screenshot: the upgrade shop between waves.</figcaption>
-          </figure></li>
-          <li><figure>
-            <a href="images/screens/boss-ep08-velvet-rope.jpg"><img src="images/screens/thumbs/boss-ep08-velvet-rope.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Screenshot: THE VELVET ROPE, a boss fight in a square with a fountain, a tram and crowds of robots in pink and in blue"></a>
-            <figcaption>Screenshot: THE VELVET ROPE.</figcaption>
-          </figure></li>
-          <li><figure>
-            <a href="images/screens/fight-ep09-finisher.jpg"><img src="images/screens/thumbs/fight-ep09-finisher.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Screenshot: a finisher in Episode 9, robots bursting apart, with the left trigger prompt over the next staggered enemy"></a>
-            <figcaption>Screenshot: dash in for a finisher.</figcaption>
-          </figure></li>
-          <li><figure>
-            <a href="images/screens/menu-reply-choice.jpg"><img src="images/screens/thumbs/menu-reply-choice.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Screenshot: Captain Rocky asks &quot;Any questions?&quot; and three replies to choose from, the A button on the third: &quot;Anyone want to shake on it?&quot;"></a>
-            <figcaption>Screenshot: choose Boone's reply.</figcaption>
-          </figure></li>
-          <li><figure>
-            <a href="images/screens/boss-ep10-black-tie.jpg"><img src="images/screens/thumbs/boss-ep10-black-tie.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Screenshot: BLACK TIE, a giant boss in a dinner jacket, over a glowing dance floor, Boone's shielded mech in front of it"></a>
-            <figcaption>Screenshot: BLACK TIE.</figcaption>
-          </figure></li>
-          <li><figure>
-            <a href="images/screens/fight-ep13-harbour.jpg"><img src="images/screens/thumbs/fight-ep13-harbour.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Screenshot: a sunlit harbour with a tram and moored boats, robots exploding, and Nico on the radio"></a>
-            <figcaption>Screenshot: the harbour in daylight.</figcaption>
-          </figure></li>
-          <li><figure>
-            <a href="images/screens/cutscene-working-out.jpg"><img src="images/screens/thumbs/cutscene-working-out.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Screenshot: a split-screen cutscene, Boone with an exclamation mark on one side, Zane on the other: &quot;...Have you been working out?&quot;"></a>
-            <figcaption>Screenshot: a split-screen cutscene.</figcaption>
-          </figure></li>
-          <li><figure>
-            <a href="images/screens/boss-ep02-long-shaft.jpg"><img src="images/screens/thumbs/boss-ep02-long-shaft.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Screenshot: LONG SHAFT, a boss in the Turbine Hall, sweeps a thick orange beam across the floor"></a>
-            <figcaption>Screenshot: LONG SHAFT in the Turbine Hall.</figcaption>
-          </figure></li>
-          <li><figure>
-            <a href="images/screens/fight-ep03-foundry.jpg"><img src="images/screens/thumbs/fight-ep03-foundry.jpg" width="640" height="360" loading="lazy" decoding="async" alt="Screenshot: robots explode around Boone's mech on the foundry's walkways as he escorts a hauler"></a>
-            <figcaption>Screenshot: the foundry.</figcaption>
-          </figure></li>
-        </ul>
+    <section class="world18" aria-labelledby="world-title">
+      <div class="wide"><h2 id="world-title" class="rise">From the reactor to the ballroom</h2></div>
+      <div class="roll" aria-hidden="true"><div><img src="images/places/ep01.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep02.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep03.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep04.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep05.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep06.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep07.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep08.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep09.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep01.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep02.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep03.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep04.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep05.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep06.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep07.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep08.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep09.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="roll back" aria-hidden="true"><div><img src="images/places/ep10.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep11.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep12.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep13.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep14.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep15.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep16.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep17.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep18.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep10.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep11.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep12.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep13.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep14.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep15.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep16.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep17.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><img src="images/places/ep18.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="wide facts">
+        <div class="rise"><b>18</b><span>stages, each with its own shape, light and hazards</span></div>
+        <div class="rise"><b>24</b><span>upgrades to build your mech with between waves</span></div>
+        <div class="rise"><b>3</b><span>difficulties: Easy, Normal and Insane</span></div>
+        <div class="rise"><b>1</b><span>price. No ads, no in-app purchases</span></div>
       </div>
     </section>
 
-    <!-- Platforms -->
-    <section class="platforms" aria-labelledby="platforms-title">
-      <div class="wrap">
-        <span class="kicker">Where to play</span>
-        <h2 id="platforms-title">Coming soon</h2>
-        <p class="lead">Macho Mechs is coming to PC on Steam and the Epic Games Store, and to Xbox.</p>
-        <ul class="stores" aria-label="Stores">
-          <li class="store" data-store="steam" data-name="Steam"><span><img class="badge" src="images/badges/badge_steam.png" width="149" height="50" alt="Coming soon on Steam"><small aria-hidden="true">Coming soon</small></span></li>
-          <li class="store" data-store="epic" data-name="the Epic Games Store"><span><img class="badge" src="images/badges/epic-games-store-white.svg" width="140" height="50" alt="Coming soon on the Epic Games Store"><small aria-hidden="true">Coming soon</small></span></li>
-          <li class="store" data-store="xbox" data-name="Xbox"><span><b class="badge-text">Xbox</b><small>Coming soon</small></span></li>
-        </ul>
-        <ul class="platform-notes">
-          <li class="with-icon"><svg class="pad-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M7 5.5h10c2.6 0 4.2 1.700 4.800 4.300l1 5.200c.4 2-.8 3.500-2.500 3.500-1.100 0-1.900-.5-2.600-1.400L16.200 15H7.800l-1.500 2.100C5.600 18 4.800 18.500 3.700 18.500 2 18.500.8 17 1.200 15l1-5.200C2.800 7.200 4.400 5.500 7 5.500zM5.5 9.6a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0zM13.299999999999999 12.2a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0zM16.900000000000002 8.2a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0zM16.900000000000002 11a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0zM15.5 9.6a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0zM18.3 9.6a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0zM9.300 11.300h1.200v.9h.9v1.200h-.9v.9H9.300v-.9h-.9v-1.200h.9z"/></svg><strong>Full Controller Support.</strong></li>
-          <li><strong>English</strong>, fully voiced.</li>
-        </ul>
+    <section class="shots" aria-labelledby="gallery-title">
+      <div class="wide"><h2 id="gallery-title" class="rise">Straight from the game</h2>
+      <ul class="gallery">
+        <li class="big"><figure><a href="images/shots/fight-ep06-core.webp"><img src="images/shots/fight-ep06-core.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot: Finisher beside the core in Episode 6, robots crowding the reactor"></a><figcaption>Finisher beside the core in Episode 6, robots crowding the reactor</figcaption></figure></li>
+        <li><figure><a href="images/shots/fight-ep01-power.webp"><img src="images/shots/s/fight-ep01-power.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot: Boone lets his full power go on the Reactor Deck"></a><figcaption>Boone lets his full power go on the Reactor Deck</figcaption></figure></li>
+        <li><figure><a href="images/shots/boss-ep10-black-tie.webp"><img src="images/shots/s/boss-ep10-black-tie.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot: BLACK TIE, a boss in a dinner jacket, over a glowing dance floor"></a><figcaption>BLACK TIE, a boss in a dinner jacket, over a glowing dance floor</figcaption></figure></li>
+        <li><figure><a href="images/shots/menu-upgrade-shop.webp"><img src="images/shots/s/menu-upgrade-shop.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot: The upgrade shop: Thicker Plating, Scatter Cannon and Power Cells"></a><figcaption>The upgrade shop: Thicker Plating, Scatter Cannon and Power Cells</figcaption></figure></li>
+        <li><figure><a href="images/shots/fight-ep13-harbour.webp"><img src="images/shots/s/fight-ep13-harbour.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot: A sunlit harbour full of red robots and a passing tram"></a><figcaption>A sunlit harbour full of red robots and a passing tram</figcaption></figure></li>
+        <li><figure><a href="images/shots/cutscene-working-out.webp"><img src="images/shots/s/cutscene-working-out.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot: Boone and Zane in split screen. Zane: ...Have you been working out?"></a><figcaption>Boone and Zane in split screen. Zane: ...Have you been working out?</figcaption></figure></li>
+        <li><figure><a href="images/shots/boss-ep02-long-shaft.webp"><img src="images/shots/s/boss-ep02-long-shaft.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot: LONG SHAFT sweeps a thick orange beam across the Turbine Hall"></a><figcaption>LONG SHAFT sweeps a thick orange beam across the Turbine Hall</figcaption></figure></li>
+        <li class="big"><figure><a href="images/shots/fight-ep09-finisher.webp"><img src="images/shots/fight-ep09-finisher.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot: A finisher on the academy lawn in Episode 9"></a><figcaption>A finisher on the academy lawn in Episode 9</figcaption></figure></li>
+        <li><figure><a href="images/shots/fight-ep03-foundry.webp"><img src="images/shots/s/fight-ep03-foundry.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot: A fight beside the furnaces in Episode 3"></a><figcaption>A fight beside the furnaces in Episode 3</figcaption></figure></li>
+        <li><figure><a href="images/shots/menu-episode-select.webp"><img src="images/shots/s/menu-episode-select.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot: The episode menu, open at Episode 8, Yours, in Hiding"></a><figcaption>The episode menu, open at Episode 8, Yours, in Hiding</figcaption></figure></li>
+        <li><figure><a href="images/shots/boss-ep08-velvet-rope.webp"><img src="images/shots/s/boss-ep08-velvet-rope.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot: THE VELVET ROPE in a square with a fountain and a crowd in pink"></a><figcaption>THE VELVET ROPE in a square with a fountain and a crowd in pink</figcaption></figure></li>
+        <li><figure><a href="images/shots/fight-ep05-plaza.webp"><img src="images/shots/s/fight-ep05-plaza.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot: A finisher under the bunting in Port Verde"></a><figcaption>A finisher under the bunting in Port Verde</figcaption></figure></li>
+        <li><figure><a href="images/shots/fight-ep08-squad.webp"><img src="images/shots/s/fight-ep08-squad.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot: The squad fights beside Boone on the quay at night"></a><figcaption>The squad fights beside Boone on the quay at night</figcaption></figure></li>
+        <li><figure><a href="images/shots/boss-ep01-big-unit.webp"><img src="images/shots/s/boss-ep01-big-unit.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Screenshot: BIG UNIT beside the violet reactor core"></a><figcaption>BIG UNIT beside the violet reactor core</figcaption></figure></li>
+      </ul></div>
+    </section>
+
+    <section class="live end" id="stores" data-scene="sunset" aria-labelledby="end-title">
+      <div class="pin"><div class="world" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><div class="flash"></div><div class="sheet"></div>
+        <div class="say"><h2 id="end-title">Come back in one piece.</h2>
+          <p class="lead">Macho Mechs is coming to PC on Steam and the Epic Games Store, and to Xbox.</p>
+      <!-- Store buttons: set the URLs in js/site.js (STORE_LINKS); these stay "Coming soon" until then. Logos are the stores' own artwork
+           (Valve, Epic): do not recolour, stretch or crop them, and keep the padding around them. Xbox stays a text button until the
+           official artwork comes from the Xbox Game Dev Portal. -->
+      <ul class="stores" aria-label="Stores">
+        <li class="store" data-store="steam" data-name="Steam"><span><img class="badge" src="images/badges/badge_steam.png" width="149" height="50" alt="Coming soon on Steam"><small aria-hidden="true">Coming soon</small></span></li>
+        <li class="store" data-store="epic" data-name="the Epic Games Store"><span><img class="badge" src="images/badges/epic-games-store-white.svg" width="140" height="50" alt="Coming soon on the Epic Games Store"><small aria-hidden="true">Coming soon</small></span></li>
+        <li class="store" data-store="xbox" data-name="Xbox"><span><b class="badge-text">Xbox</b><small>Coming soon</small></span></li>
+      </ul>
+          <p class="notes">Full controller support. English, fully voiced.</p></div>
       </div>
     </section>
 
@@ -356,6 +241,7 @@
     <p></p>
   </dialog>
 
-  <script src="js/site.js" defer></script>
+  <script src="js/site.js?v=4" defer></script>
+  <script src="js/home.js?v=4" defer></script>
 </body>
 </html>
