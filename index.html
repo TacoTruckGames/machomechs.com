@@ -25,8 +25,8 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preload" as="image" href="images/scenes/walkout/plate-s.webp" type="image/webp">
   <link rel="preload" as="font" href="fonts/Rajdhani-Bold.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=4">
-  <link rel="stylesheet" href="css/home.css?v=4">
+  <link rel="stylesheet" href="css/site.css?v=5">
+  <link rel="stylesheet" href="css/home.css?v=5">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +54,7 @@
   </div>
 
   <header class="live hero2" id="top" data-scene="walkout">
-    <div class="pin"><div class="world" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><div class="flash"></div><div class="sheet"></div>
+    <div class="pin"><div class="world" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><div class="flash"></div><div class="sheet"></div><p class="tag" aria-hidden="true"><b></b><span></span></p>
       <div class="say">
         <h1><img src="images/logo-1024.webp" srcset="images/logo-640.webp 640w, images/logo-1024.webp 1024w" sizes="(max-width: 860px) 74vw, 640px" width="1024" height="558" alt="Macho Mechs" fetchpriority="high"></h1>
         <p class="line">Hold the reactor.<br>Guard your heart.</p>
@@ -74,13 +74,13 @@
       </div>
     </section>
 
-    <section class="split" aria-label="Big bosses, bigger feelings">
+    <div class="splitrun"><section class="split" aria-label="Big bosses, bigger feelings">
       <div class="a"><video data-src="video/split.mp4" poster="video/split.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><div class="shade"></div>
         <div class="txt"><h2>Big bosses.</h2><p>Move with one stick, aim and fire with the other. Dash through fire, drop bombs, and hold the line wave after wave.</p></div></div>
       <div class="b"><img class="art" src="images/story/hologram.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Boone on the bridge points an accusing finger at a glowing hologram of a man blowing a kiss"><div class="shade"></div>
         <div class="txt"><h2>Bigger feelings.</h2><p>Split screens, dramatic zooms, and thunder at exactly the wrong moment.</p></div></div>
       <div class="slash"></div>
-    </section>
+    </section></div>
 
     <section class="live clash" data-scene="grapple" aria-labelledby="clash-title">
       <div class="pin"><div class="world" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><div class="flash"></div><div class="sheet"></div>
@@ -105,7 +105,7 @@
       </div>
     </section>
 
-    <section class="squad2" id="squad" aria-labelledby="squad-title">
+    <section class="squad2" id="squad" aria-labelledby="squad-title"><div class="hold">
       <img class="place" src="images/squad/place/boone.webp" alt="" loading="lazy" decoding="async">
       <div class="wide">
         <h2 id="squad-title">Meet the squad</h2>
@@ -121,7 +121,7 @@
         <button type="button" aria-pressed="false" style="--p:#f1f4f6;background-image:url('images/squad/place/wes-s.webp')" data-id="wes" data-name="Wes" data-role="The old hand, white" data-mech="white" data-c="#f1f4f6" data-text="Calm, kind, has seen it all. Keeps the peace. “Save the tension for the battlefield.”"><img src="images/squad/wes.webp" alt="" loading="lazy" decoding="async"><span>Wes</span></button>
         <button type="button" aria-pressed="false" style="--p:#5fd96a;background-image:url('images/squad/place/tyler-s.webp')" data-id="tyler" data-name="Tyler" data-role="Mechanic, green" data-mech="" data-c="#5fd96a" data-text="Nervous, brilliant, talks too fast. Keeps all six mechs running. Logs everything. Everything."><img src="images/squad/tyler.webp" alt="" loading="lazy" decoding="async"><span>Tyler</span></button>
       </div>
-    </section>
+    </div></section>
 
     <section class="season" id="episodes" aria-labelledby="season-title">
       <div class="wide top"><h2 id="season-title">18 episodes.<br>Zero chill.</h2>
@@ -202,12 +202,12 @@
         <div class="say"><h2 id="end-title">Come back in one piece.</h2>
           <p class="lead">Macho Mechs is coming to PC on Steam and the Epic Games Store, and to Xbox.</p>
       <!-- Store buttons: set the URLs in js/site.js (STORE_LINKS); these stay "Coming soon" until then. Logos are the stores' own artwork
-           (Valve, Epic): do not recolour, stretch or crop them, and keep the padding around them. Xbox stays a text button until the
-           official artwork comes from the Xbox Game Dev Portal. -->
+           (Valve, Epic): do not recolour, stretch or crop them, and keep the padding around them. Xbox: the header logo of
+           xbox.com, unaltered, on white; Microsoft asks for its permission before a logo is used (trademarks@microsoft.com or ID@Xbox). -->
       <ul class="stores" aria-label="Stores">
         <li class="store" data-store="steam" data-name="Steam"><span><img class="badge" src="images/badges/badge_steam.png" width="149" height="50" alt="Coming soon on Steam"><small aria-hidden="true">Coming soon</small></span></li>
         <li class="store" data-store="epic" data-name="the Epic Games Store"><span><img class="badge" src="images/badges/epic-games-store-white.svg" width="140" height="50" alt="Coming soon on the Epic Games Store"><small aria-hidden="true">Coming soon</small></span></li>
-        <li class="store" data-store="xbox" data-name="Xbox"><span><b class="badge-text">Xbox</b><small>Coming soon</small></span></li>
+        <li class="store" data-store="xbox" data-name="Xbox"><span><img class="badge xb" src="images/badges/xbox.png" width="410" height="124" alt="Coming soon on Xbox"><small aria-hidden="true">Coming soon</small></span></li>
       </ul>
           <p class="notes">Full controller support. English, fully voiced.</p></div>
       </div>
@@ -241,7 +241,7 @@
     <p></p>
   </dialog>
 
-  <script src="js/site.js?v=4" defer></script>
-  <script src="js/home.js?v=4" defer></script>
+  <script src="js/site.js?v=5" defer></script>
+  <script src="js/home.js?v=5" defer></script>
 </body>
 </html>

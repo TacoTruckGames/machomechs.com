@@ -242,6 +242,7 @@ section { padding: 72px 0; }
 }
 /* Store logos share one height (Valve's on-screen minimum is 50px). Never stretched: width follows the artwork. */
 .store .badge { display: block; height: 50px; width: auto; max-width: none; }
+.store .badge.xb { height: 50px; padding: 9px 12px; background: #fff; border-radius: 6px; }
 .store .badge-text {
   display: flex;
   align-items: center;
