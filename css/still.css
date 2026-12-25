@@ -1,0 +1,8 @@
+/* The device asks for less motion: everything stands still, and a button offers the full show (index.html, ?motion=on). */
+  .hero2, .clash, .army, .end { height: 100vh; min-height: 640px; }
+  .roll { overflow-x: auto; } .roll div, .tune i b { animation: none !important; }
+  .rise { opacity: 1; transform: none; transition: none; }
+  .bay.swap .mech, .bay.swap .man { animation: none; }
+  .show { display: flex; align-items: center; gap: 12px; width: fit-content; min-height: 56px; margin-top: 12px; padding: 8px 18px; color: #fff; text-decoration: none; background: rgba(13, 2, 24, 0.82); border: 2px solid var(--cyan); font: 700 1.2rem/1.1 Rajdhani, sans-serif; }
+  .show small { display: block; margin-top: 3px; font: 500 0.92rem/1.2 inherit; font-size: 0.92rem; color: #cfe; }
+@media (max-width: 860px) { .end { height: auto; } }

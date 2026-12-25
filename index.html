@@ -25,8 +25,12 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preload" as="image" href="images/scenes/walkout/plate-s.webp" type="image/webp">
   <link rel="preload" as="font" href="fonts/Rajdhani-Bold.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=5">
-  <link rel="stylesheet" href="css/home.css?v=5">
+  <link rel="stylesheet" href="css/site.css?v=6">
+  <link rel="stylesheet" href="css/home.css?v=6">
+  <link rel="stylesheet" id="css-phone" href="css/phone.css?v=6" media="(max-width: 860px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)">
+  <link rel="stylesheet" id="css-still" href="css/still.css?v=6" media="(prefers-reduced-motion: reduce)">
+  <script>/* ?motion=on: the visitor asked for the full show although the device is set to less motion. Nothing is stored. */
+    if (/[?&]motion=on\b/.test(location.search)) { document.getElementById("css-phone").media = "(max-width: 860px) and (orientation: portrait)"; document.getElementById("css-still").media = "not all"; }</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -60,6 +64,7 @@
         <p class="line">Hold the reactor.<br>Guard your heart.</p>
         <p class="lead">A twin-stick mech shooter wrapped in a fully voiced gay telenovela.</p>
         <a class="go" href="#trailer" data-play><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3 1l15 9-15 9z"/></svg>Watch the trailer</a>
+        <a class="show" href="?motion=on"><span>Turn on the animations<small>Your device is set to reduce motion</small></span></a>
         <p class="soon">Coming soon to Steam, Epic Games Store and Xbox</p>
       </div>
     </div>
@@ -109,7 +114,7 @@
       <img class="place" src="images/squad/place/boone.webp" alt="" loading="lazy" decoding="async">
       <div class="wide">
         <h2 id="squad-title">Meet the squad</h2>
-        <div class="bay"><img class="mech" src="images/mechs/hero.webp" alt="" loading="lazy" decoding="async"><img class="man" src="images/squad/boone.webp" alt="" loading="lazy" decoding="async">
+        <div class="bay"><img class="mech" src="images/mechs/hero.webp" alt="" decoding="async"><img class="man" src="images/squad/boone.webp" alt="" loading="lazy" decoding="async">
           <div class="bio" aria-live="polite"><h3>Boone</h3><p class="role">Lead pilot, orange</p><p>Big heart, loyal, talks to everyone. He holds the core: the last line in front of the reactor. The captain has asked him, specifically, not to answer the enemy if they call.</p></div></div>
       </div>
       <div class="roster" role="group" aria-label="Choose a pilot">
@@ -241,7 +246,7 @@
     <p></p>
   </dialog>
 
-  <script src="js/site.js?v=5" defer></script>
-  <script src="js/home.js?v=5" defer></script>
+  <script src="js/site.js?v=6" defer></script>
+  <script src="js/home.js?v=6" defer></script>
 </body>
 </html>

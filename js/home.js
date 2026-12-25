@@ -3,9 +3,10 @@
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* A phone held upright gets its own staging: the camera travels through the scenes as you scroll. Same query as in home.css. */
-  var tall = matchMedia("(max-width: 860px) and (orientation: portrait) and (prefers-reduced-motion: no-preference)");
+  var asked = /[?&]motion=on\b/.test(location.search);   /* the button in still.css */
+  var calm = !asked && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* A phone held upright gets its own staging: the camera travels through the scenes as you scroll. Same query as phone.css has in index.html. */
+  var tall = matchMedia("(max-width: 860px) and (orientation: portrait)" + (asked ? "" : " and (prefers-reduced-motion: no-preference)"));
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   document.documentElement.classList.remove("nojs");
 
