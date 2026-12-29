@@ -13,13 +13,19 @@
   /* cam, for the phone: [scroll 0..1, x and y of the middle of the view, how many units high it is]; words: when the text is there */
   /* ── The game's title scenes: [picture, x of its middle, y of its feet, width, how near] in 1920 x 1080 ── */
   var SCENES = {
-    walkout: { words: [-1, 0.13], names: [[770, "Nico", "Pilot, yellow", "#ffd23f"], [968, "Wes", "The old hand, white", "#f1f4f6"], [1200, "Boone", "Lead pilot, orange", "#ff9439"], [1424, "Zane", "The rival, blue", "#4f9dff"], [1636, "Mateo", "Pilot, red", "#ff5a4d"]],
-      cam: [[0, 1200, 750, 1500], [0.2, 760, 760, 900], [0.3, 770, 775, 860], [0.72, 1636, 775, 860], [0.8, 1640, 760, 900], [1, 1200, 560, 1230]], eye: [1190, 700], tall: [1200], push: 0.5, rain: 1, embers: [1190, 760, 360], storm: 1, list: [
+    /* (dive: the scroll flies between the men into the big mech's chest, at `eye`, and out comes the trailer) */
+    walkout: { dive: true, eye: [1190, 470], tall: [1200], rain: 1, embers: [1190, 760, 360], storm: 1, list: [
       ["squad", 1238, 914, 1676, 0.3], ["hero", 1191, 970, 828, 0.5], ["back", 1198, 1031, 1022, 0.63], ["mid", 1181, 1055, 657, 0.72], ["boone", 1194, 1067, 234, 0.9]] },
     crucible: { words: [0.62, 2], shift: 120, cam: [[0, 1640, 560, 900], [0.14, 1620, 580, 860], [0.46, 960, 560, 900], [0.74, 1010, 750, 1500], [1, 1020, 735, 1440]], eye: [1100, 560], tall: [1010], push: 0.3, embers: [1670, 737, 50], list: [["ivory", 1487, 998, 522, 0.42], ["hero", 945, 1021, 772, 0.75]] },
     barge: { words: [0.6, 2], right: 1452, cam: [[0, 829, 690, 760], [0.16, 829, 680, 700], [0.46, 1430, 560, 900], [0.72, 1430, 750, 1500], [1, 1440, 735, 1430]], eye: [1100, 560], tall: [1430], push: 0.3, rain: 1, storm: 1, list: [["men", 829, 853, 203, 0.35], ["hero", 1452, 994, 751, 0.7]] },
     sunset: { words: [0.4, 2], right: 1464, cam: [[0, 800, 640, 980], [0.36, 1330, 730, 1000], [0.62, 1400, 790, 1560], [1, 1410, 780, 1530]], eye: [700, 640], tall: [1400], push: 0.12, petals: 1, list: [["hero", 1464, 1042, 902, 0.5], ["branch", 1902, 340, 701, 1.4]] }
   };
+  /* With motion the trailer lives in the opening scene and comes out of the dive; without, it stays the section below */
+  var heroEl = $(".hero2"), cinema = $(".cinema"), screen = $(".screen"), mark = null;
+  if (!calm) {
+    mark = document.createElement("div"); mark.className = "mark"; cinema.removeAttribute("id"); mark.id = "trailer"; heroEl.appendChild(mark);
+    heroEl.classList.add("diving"); $(".pin", heroEl).appendChild(cinema); cinema.style.visibility = "hidden";
+  }
   var live = [];
   $$(".live").forEach(function (el) {
     var name = el.dataset.scene, c = SCENES[name], pin = $(".pin", el), world = $(".world", el), s = { el: el, c: c, layers: [], on: false, p: 0 };
@@ -48,7 +54,8 @@
       for (i = 0; i < n; i++) s.bits.push({ l: Math.random() });
       place(s, 0);
     };
-    s.cv = $("canvas", el); s.g = s.cv.getContext("2d"); s.flash = $(".flash", el); s.say = $(".say", el); s.tag = $(".tag", el); s.sheet = $(".sheet", el);
+    s.cv = $("canvas", el); s.g = s.cv.getContext("2d"); s.flash = $(".flash", el); s.say = $(".say", el); s.sheet = $(".sheet", el);
+    if (c.dive) { s.burst = document.createElement("div"); s.burst.className = "burst"; pin.insertBefore(s.burst, cinema.parentNode === pin ? cinema : null); }
     live.push(s);
   });
 
@@ -60,32 +67,60 @@
     s.p = room > 10 ? clamp(-r.top / room, 0, 1) : 0;
     var p = calm ? 0 : s.p, world = s.layers.length && s.layers[0].im.parentNode;
     if (!world) return;
+    if (s.c.dive && !calm) { dive(s, t, p, world); return; }
     var film = tall.matches && s.c.cam, from = 0;
     if (film) {
       var i = 1; while (i < film.length - 1 && p > film[i][0]) i++;
       var a = film[i - 1], b = film[i], e = clamp((p - a[0]) / (b[0] - a[0]), 0, 1), v = [];
-      if (!(s.c.names && i === 3)) e = e * e * (3 - 2 * e);
+      e = e * e * (3 - 2 * e);
       for (var n = 1; n < 4; n++) v.push(a[n] + (b[n] - a[n]) * e);
       s.k = s.h / v[2]; s.x = s.w / 2 - v[0] * s.k; s.y = s.h / 2 - v[1] * s.k;
       from = film[film.length - 1][1] - v[0];
       var on = clamp(Math.min((p - s.c.words[0]) / 0.1, (s.c.words[1] - p) / 0.07 + 1), 0, 1);
       s.say.style.opacity = on; s.say.style.transform = "translateY(" + (1 - on) * (p < s.c.words[0] + 0.1 ? 50 : -50) + "px)"; s.say.style.visibility = on ? "" : "hidden";
-      s.sheet.style.opacity = s.c.names ? 1 : 0.3 + clamp((p - s.c.words[0] + 0.04) / 0.05, 0, 1) * 0.7;   /* dark only where there are words to read */
-      if (s.c.names) {
-        var best = s.c.names[0]; s.c.names.forEach(function (m) { if (Math.abs(m[0] - v[0]) < Math.abs(best[0] - v[0])) best = m; });
-        if (s.name !== best) { s.name = best; s.tag.firstChild.textContent = best[1]; s.tag.lastChild.textContent = best[2]; s.tag.style.setProperty("--c", best[3]); s.tag.classList.remove("pop"); void s.tag.offsetWidth; s.tag.classList.add("pop"); }
-        s.tag.style.opacity = clamp(Math.min((p - 0.17) / 0.05, (0.84 - p) / 0.05), 0, 1);
-      }
+      s.sheet.style.opacity = 0.3 + clamp((p - s.c.words[0] + 0.04) / 0.05, 0, 1) * 0.7;   /* dark only where there are words to read */
     }
     world.style.transform = "translate(" + s.x + "px," + s.y + "px) scale(" + s.k + ")";
     s.layers.forEach(function (l) {
-      if (film) {   /* near things slide faster than far ones; people named by the camera stay where it looks for them */
-        var side = from * (s.c.names ? (l.d - 0.75) * 0.22 : (l.d - 0.6) * 0.16);
+      if (film) {   /* near things slide faster than far ones */
+        var side = from * (l.d - 0.6) * 0.16;
         l.im.style.transform = "translate3d(" + (side - px * 90 * l.d).toFixed(2) + "px," + (-py * 40 * l.d + Math.sin(t / 1100 + l.ph) * 4 * l.d).toFixed(2) + "px,0)"; return;
       }
       var z = 1 + p * s.c.push * (0.12 + l.d * 1.5), b = calm ? 0 : Math.sin(t / 1100 + l.ph) * 3 * l.d;
       l.im.style.transform = "translate3d(" + (-px * 74 * l.d).toFixed(2) + "px," + (-py * 30 * l.d + b).toFixed(2) + "px,0) scale(" + z.toFixed(4) + ")";
     });
+  }
+
+  /* The dive, p 0..1: the words leave, the camera flies in (near things pass it first), a burst of fire, and the trailer comes out of it and stays */
+  function dive(s, t, p, world) {
+    var c = s.c, u = clamp((p - 0.03) / 0.55, 0, 1), z = Math.pow(u, 1.5), mid = u * u * (3 - 2 * u);
+    var ex = s.x + c.eye[0] * s.k, ey = s.y + c.eye[1] * s.k;   /* the chest comes to the middle of the picture */
+    s.cx = ex + (s.w / 2 - ex) * mid; s.cy = ey + (s.h / 2 - ey) * mid;
+    world.style.transform = "translate(" + (s.x + s.cx - ex) + "px," + (s.y + s.cy - ey) + "px) scale(" + s.k + ") rotate(" + (Math.sin(u * Math.PI) * -2.4).toFixed(2) + "deg)";
+    s.layers.forEach(function (l) {
+      var far = 1.25 - l.d, size = l.d < 0.1 ? 1 + z * 0.8 : far / Math.max(0.02, far - z), away = clamp((5.4 - size) / 1.2, 0, 1), sway = 1 - u, over = l.d > 0.6 ? mid * size * 190 : 0;   /* (over the men's heads, not through them) */
+      l.im.style.visibility = away ? "" : "hidden"; l.im.style.opacity = away; if (!away) return;
+      l.im.style.transform = "translate3d(" + (-px * 74 * l.d * sway).toFixed(2) + "px," + ((-py * 30 * l.d + Math.sin(t / 1100 + l.ph) * 3 * l.d) * sway + over).toFixed(2) + "px,0) scale(" + size.toFixed(4) + ")";
+    });
+    var gone = clamp((p - 0.02) / 0.14, 0, 1);
+    s.say.style.opacity = 1 - gone; s.say.style.visibility = gone === 1 ? "hidden" : ""; s.say.style.transform = tall.matches ? "translateY(" + gone * 70 + "px)" : "translateX(" + -gone * 90 + "px)";
+    s.sheet.style.opacity = 1 - gone * 0.75;
+    var hot = p < 0.49 ? clamp((p - 0.36) / 0.13, 0, 1) : 1 - clamp((p - 0.49) / 0.23, 0, 1);
+    s.burst.style.opacity = hot * hot; s.burst.style.transform = "scale(" + (0.5 + clamp((p - 0.36) / 0.36, 0, 1) * 1.6).toFixed(3) + ")";
+    var q = clamp((p - 0.5) / 0.32, 0, 1), o = 1 - Math.pow(1 - q, 3);
+    cinema.style.visibility = q ? "" : "hidden"; cinema.style.opacity = clamp(q * 7, 0, 1); cinema.style.backgroundColor = "rgba(13,2,24," + (q * 0.76).toFixed(3) + ")";
+    screen.style.transform = q >= 1 ? "" : "rotateX(" + ((1 - o) * 38).toFixed(2) + "deg) rotateZ(" + ((1 - o) * -9).toFixed(2) + "deg) scale(" + (0.03 + o * 0.97).toFixed(4) + ")";
+    /* streaks past the camera: only while it flies */
+    s.fly = (s.fly || 0) * 0.9 + Math.min(1, Math.abs(p - (s.was || 0)) * 90) * 0.1 * (p > 0.03 && p < 0.86 ? 1 : 0); s.was = p;
+  }
+  function streaks(s, g) {
+    var n = tall.matches ? 46 : 80, R = Math.hypot(s.w, s.h) * 0.62, i, a, r, m;
+    g.lineCap = "round";
+    for (i = 0; i < n; i++) {
+      a = i * 2.39996; m = (i * 0.61803 + s.p * (3 + i % 4)) % 1; r = (0.06 + m * m) * R;
+      g.globalAlpha = Math.min(1, s.fly * 1.6) * m; g.lineWidth = 1 + m * 2.6; g.strokeStyle = i % 3 ? "#ffb066" : i % 2 ? "#ff63c6" : "#8af4ff";
+      g.beginPath(); g.moveTo(s.cx + Math.cos(a) * r, s.cy + Math.sin(a) * r); g.lineTo(s.cx + Math.cos(a) * r * (1.06 + m * 0.24), s.cy + Math.sin(a) * r * (1.06 + m * 0.24)); g.stroke();
+    }
   }
 
   function weather(s, dt, t) {
@@ -116,6 +151,7 @@
         g.arc(b.x + b.l * 170 * (b.v + 0.25) + Math.sin(t / 420 + i) * 9, b.y - b.l * s.h * (0.5 + b.v * 0.3), b.r * (1 - b.l * 0.5), 0, 7); g.fill();
       }
     }
+    if (s.fly > 0.02) streaks(s, g);
     g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
     /* one soft sheet of lightning every six to fourteen seconds */
     if (c.storm) {
@@ -134,24 +170,17 @@
   live.forEach(function (s) { near.observe(s.el); });
   addEventListener("resize", function () { live.forEach(function (s) { if (s.built) s.fit(); }); tilt(); });
 
-  /* ── Scroll: the bar, the hero's words, the cinema screen ── */
-  var bar = $(".bar"), heroSay = $(".hero2 .say"), screen = $(".screen"), heroEl = $(".hero2");
+  /* ── Scroll ── */
+  var bar = $(".bar");
   function scrolled() {
     var y = scrollY, h = innerHeight; bar.classList.toggle("solid", y > h * 0.55);
     if (calm) { live.forEach(function (s) { if (s.on) place(s, 0); }); return; }
-    var p = clamp(y / Math.max(1, heroEl.offsetHeight - h), 0, 1);
-    if (tall.matches) { phone(h); return; }
-    heroSay.style.opacity = 1 - clamp((p - 0.35) / 0.45, 0, 1); heroSay.style.transform = "translateX(" + -p * 60 + "px)";
-    heroSay.style.visibility = p > 0.82 ? "hidden" : "";
-    var q = clamp(1 - (screen.getBoundingClientRect().top - h * 0.12) / (h * 0.88), 0, 1);
-    screen.style.transform = q >= 1 ? "" : "rotateX(" + (1 - q) * 26 + "deg) scale(" + (0.82 + q * 0.18) + ")";
+    if (tall.matches) phone(h);
   }
   /* The phone's own staging, driven by the same scroll */
   var strip = $(".splitrun"), splitEl = $(".split"), art = $(".split .art"), aText = $(".split .a .txt"), box0 = $(".stagebox"), halves = $$(".half .who"), team = $(".squad2"), piles = $$(".fights figure"), rolls = $$(".roll"), lastY = scrollY, lean = 0;
   function through(el, h) { var r = el.getBoundingClientRect(); return r.top > h || r.bottom < 0 ? -1 : clamp(-r.top / Math.max(1, r.height - h), 0, 1); }
   function phone(h) {
-    var q = clamp(1 - (screen.getBoundingClientRect().top - h * 0.22) / (h * 0.7), 0, 1);
-    screen.style.transform = q >= 1 ? "" : "rotateX(" + (1 - q) * 48 + "deg) scale(" + (0.62 + q * 0.38) + ")";
     /* the slash sweeps up: from the fight to the drama */
     var p = through(strip, h);
     if (p >= 0) {
@@ -209,7 +238,7 @@
   $$("[data-play]").forEach(function (b) {
     b.addEventListener("click", function (e) {
       e.preventDefault(); music(false); screen.classList.add("on"); film.controls = true; film.play().catch(function () {});
-      screen.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); film.focus({ preventScroll: true });
+      (mark || screen).scrollIntoView({ behavior: calm ? "auto" : "smooth", block: mark ? "start" : "center" }); film.focus({ preventScroll: true });
     });
   });
   film.addEventListener("play", function () { music(false); hush(); });
@@ -311,5 +340,6 @@
   addEventListener("pointermove", function (e) { if (held) { reel.classList.add("drag"); reel.scrollLeft = held[1] - (e.clientX - held[0]) * 1.3; } });
   addEventListener("pointerup", function () { held = null; reel.classList.remove("drag"); });
   toCard(2, "auto"); tilt(); scrolled();
+  if (mark && location.hash === "#trailer") mark.scrollIntoView();
   tall.addEventListener("change", function () { location.reload(); });   /* turned on its side: the other staging */
 })();

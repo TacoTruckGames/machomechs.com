@@ -36,7 +36,10 @@ html:has(body.home) { overflow-x: clip; }   /* so that body clips too: moving th
 .flash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(60% 60% at 75% 5%, rgba(196, 170, 255, 0.55), transparent 70%); mix-blend-mode: screen; pointer-events: none; }
 
 /* hero */
-.hero2 { height: 210vh; }
+.hero2 { height: 100vh; height: 100svh; }
+.hero2.diving { height: 330vh; }   /* home.js: the scroll dives into the scene and the trailer comes out of it */
+.mark { position: absolute; bottom: 0; width: 1px; height: 100vh; height: 100svh; pointer-events: none; }
+.burst { position: absolute; inset: -20%; opacity: 0; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(closest-side, #fff 0, #ffe2a8 14%, #ff9a3c 34%, rgba(255, 63, 120, 0.65) 58%, transparent); }
 .hero2 .pin { background-image: url("../images/scenes/walkout/plate-s.webp"); }
 .hero2 .sheet { background: linear-gradient(90deg, rgba(10, 1, 20, 0.86), rgba(10, 1, 20, 0.35) 38%, transparent 56%), linear-gradient(0deg, #0d0218, transparent 22%); }
 .hero2 .say { position: absolute; left: clamp(18px, 4.5vw, 90px); top: 50%; translate: 0 -50%; width: min(39vw, 640px); }
@@ -51,6 +54,8 @@ html:has(body.home) { overflow-x: clip; }   /* so that body clips too: moving th
 
 /* trailer */
 .cinema { position: relative; padding: clamp(50px, 9vh, 110px) 0 clamp(80px, 14vh, 170px) !important; perspective: 1400px; }
+.pin .cinema { position: absolute; inset: 0; display: grid; align-items: center; padding: 0 !important; background: linear-gradient(0deg, #0d0218, transparent 26%); }
+.pin .screen { transform-origin: 50% 50%; width: min(1440px, 100% - clamp(24px, 6vw, 120px), 140vh); }
 .screen { position: relative; aspect-ratio: 16 / 9; width: min(1440px, 100% - clamp(24px, 6vw, 120px), 145vh); margin: auto; background: #000; box-shadow: 0 0 0 2px var(--pink), 0 0 70px rgba(255, 63, 180, 0.5), 0 0 220px rgba(120, 60, 255, 0.42); transform-origin: 50% 100%; }
 .screen video { width: 100%; height: 100%; display: block; }
 .screen .play { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; cursor: pointer; background: linear-gradient(0deg, rgba(10, 1, 20, 0.8), transparent 45%); color: #fff; display: flex; align-items: flex-end; gap: 22px; text-align: left; font: italic 700 clamp(1.6rem, 4.6vw, 4.4rem)/0.95 Rajdhani, sans-serif; text-transform: uppercase; }
@@ -232,4 +237,4 @@ html:has(body.home) { overflow-x: clip; }   /* so that body clips too: moving th
 
 /* used by phone.css and still.css */
 .hold { display: contents; }
-.tag, .show { display: none; }
+.show { display: none; }
