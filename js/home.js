@@ -13,14 +13,12 @@
   /* cam, for the phone: [scroll 0..1, x and y of the middle of the view, how many units high it is]; words: when the text is there */
   /* ── The game's title scenes: [picture, x of its middle, y of its feet, width, how near] in 1920 x 1080 ── */
   var SCENES = {
-    walkout: { words: [-1, 0.13], names: [[822, "Nico", "Pilot, yellow", "#ffd23f"], [968, "Wes", "The old hand, white", "#f1f4f6"], [1206, "Boone", "Lead pilot, orange", "#ff9439"], [1388, "Zane", "The rival, blue", "#4f9dff"], [1606, "Mateo", "Pilot, red", "#ff5a4d"]],
-      cam: [[0, 1206, 750, 1500], [0.2, 800, 740, 900], [0.3, 830, 750, 860], [0.72, 1590, 750, 860], [0.8, 1600, 740, 900], [1, 1206, 560, 1230]], eye: [1185, 700], tall: [1206], push: 0.55, rain: 1, embers: [1185, 760, 360], storm: 1, list: [
-      ["yellow", 724, 912, 446, 0.24], ["red", 1722, 914, 499, 0.25], ["white", 934, 938, 650, 0.33], ["blue", 1545, 948, 688, 0.37],
-      ["hero", 1206, 985, 774, 0.5], ["nico", 822, 994, 197, 0.62], ["mateo", 1606, 997, 222, 0.64], ["zane", 1388, 1014, 194, 0.7],
-      ["wes", 968, 1028, 239, 0.74], ["boone", 1206, 1070, 259, 0.9], ["wreck", 1960, 1130, 715, 1.5], ["scrap", -30, 1150, 833, 1.5]] },
-    grapple: { words: [0.62, 2], hit: 0.52, cam: [[0, 465, 460, 860], [0.14, 465, 450, 800], [0.36, 805, 450, 800], [0.52, 588, 590, 620], [0.74, 584, 750, 1500], [1, 584, 735, 1440]], eye: [584, 420], tall: [584], push: 0.3, rain: 1, embers: [584, 380, 60], storm: 1, list: [["pair", 640, 1130, 1640, 0.7], ["front", 130, 1236, 1190, 1.6]] },
-    summit: { words: [0.6, 2], cam: [[0, 1010, 330, 760], [0.16, 1010, 320, 700], [0.46, 520, 560, 900], [0.72, 760, 750, 1500], [1, 775, 735, 1430]], eye: [1000, 420], tall: [760], push: 0.3, rain: 1, embers: [200, 980, 700], storm: 1, list: [["ring", 1010, 462, 525, 0.2], ["hero", 455, 1136, 1130, 1.15]] },
-    sunset: { words: [0.4, 2], cam: [[0, 800, 640, 980], [0.36, 1330, 730, 1000], [0.62, 1330, 790, 1580], [1, 1340, 780, 1540]], origin: [-62, -283], eye: [700, 640], tall: [1330], push: 0.12, petals: 1, list: [["ship", 825, 772, 502, 0.12], ["hero", 1450, 1020, 840, 0.5], ["branch", 1640, 432, 717, 1.4]] }
+    walkout: { words: [-1, 0.13], names: [[770, "Nico", "Pilot, yellow", "#ffd23f"], [968, "Wes", "The old hand, white", "#f1f4f6"], [1200, "Boone", "Lead pilot, orange", "#ff9439"], [1424, "Zane", "The rival, blue", "#4f9dff"], [1636, "Mateo", "Pilot, red", "#ff5a4d"]],
+      cam: [[0, 1200, 750, 1500], [0.2, 760, 760, 900], [0.3, 770, 775, 860], [0.72, 1636, 775, 860], [0.8, 1640, 760, 900], [1, 1200, 560, 1230]], eye: [1190, 700], tall: [1200], push: 0.5, rain: 1, embers: [1190, 760, 360], storm: 1, list: [
+      ["squad", 1238, 914, 1676, 0.3], ["hero", 1191, 970, 828, 0.5], ["back", 1198, 1031, 1022, 0.63], ["mid", 1181, 1055, 657, 0.72], ["boone", 1194, 1067, 234, 0.9]] },
+    crucible: { words: [0.62, 2], shift: 120, cam: [[0, 1640, 560, 900], [0.14, 1620, 580, 860], [0.46, 960, 560, 900], [0.74, 1010, 750, 1500], [1, 1020, 735, 1440]], eye: [1100, 560], tall: [1010], push: 0.3, embers: [1670, 737, 50], list: [["ivory", 1487, 998, 522, 0.42], ["hero", 945, 1021, 772, 0.75]] },
+    barge: { words: [0.6, 2], right: 1452, cam: [[0, 829, 690, 760], [0.16, 829, 680, 700], [0.46, 1430, 560, 900], [0.72, 1430, 750, 1500], [1, 1440, 735, 1430]], eye: [1100, 560], tall: [1430], push: 0.3, rain: 1, storm: 1, list: [["men", 829, 853, 203, 0.35], ["hero", 1452, 994, 751, 0.7]] },
+    sunset: { words: [0.4, 2], right: 1464, cam: [[0, 800, 640, 980], [0.36, 1330, 730, 1000], [0.62, 1400, 790, 1560], [1, 1410, 780, 1530]], eye: [700, 640], tall: [1400], push: 0.12, petals: 1, list: [["hero", 1464, 1042, 902, 0.5], ["branch", 1902, 340, 701, 1.4]] }
   };
   var live = [];
   $$(".live").forEach(function (el) {
@@ -33,7 +31,7 @@
     };
     s.build = function () {
       if (s.built) return; s.built = true; pin.style.backgroundImage = "none";
-      var o = c.origin || [-388.5, -283];
+      var o = [-388.5, -283];
       add(innerWidth < 700 ? "plate-s" : "plate", o[0], o[1], 2697, 0.02);
       c.list.forEach(function (l) { add(l[0], l[1] - l[3] / 2, l[2], l[3], l[4], true); });
     };
@@ -42,11 +40,11 @@
       s.w = pin.clientWidth; s.h = pin.clientHeight;
       var up = s.w / s.h < 1;
       if (up) { s.k = s.h / 1500; s.x = s.w / 2 - c.tall[0] * s.k; s.y = 0; }   /* a phone: the figures above, the words below */
-      else { s.k = Math.max(s.w / 1920, s.h / 1080); s.x = (s.w - 1920 * s.k) / 2; s.y = (s.h - 1080 * s.k) * 0.7; }
+      else { s.k = Math.max(s.w / 1920, s.h / 1080); s.x = c.right ? Math.min(0, s.w * 0.76 - c.right * s.k) : (s.w - 1920 * s.k) / 2 + (c.shift || 0) * s.k; s.y = (s.h - 1080 * s.k) * 0.7; }
       var cv = s.cv; cv.width = Math.round(s.w); cv.height = Math.round(s.h);
       s.drops = []; var n = calm ? 0 : tall.matches ? 80 : Math.round(s.w / 11), i;
       if (c.rain) for (i = 0; i < n; i++) s.drops.push([Math.random() * s.w * 1.2, Math.random() * s.h, 0.3 + Math.random()]);
-      s.bits = []; n = calm ? 0 : c.petals ? 46 : 90;
+      s.bits = []; n = calm || !(c.petals || c.embers) ? 0 : c.petals ? 46 : 90;
       for (i = 0; i < n; i++) s.bits.push({ l: Math.random() });
       place(s, 0);
     };
@@ -62,17 +60,13 @@
     s.p = room > 10 ? clamp(-r.top / room, 0, 1) : 0;
     var p = calm ? 0 : s.p, world = s.layers.length && s.layers[0].im.parentNode;
     if (!world) return;
-    var film = tall.matches && s.c.cam, from = 0, shake = 0;
+    var film = tall.matches && s.c.cam, from = 0;
     if (film) {
       var i = 1; while (i < film.length - 1 && p > film[i][0]) i++;
       var a = film[i - 1], b = film[i], e = clamp((p - a[0]) / (b[0] - a[0]), 0, 1), v = [];
       if (!(s.c.names && i === 3)) e = e * e * (3 - 2 * e);
       for (var n = 1; n < 4; n++) v.push(a[n] + (b[n] - a[n]) * e);
-      if (s.c.hit) {   /* the fists meet: a flash and a shake, once each time you pass */
-        if (p > s.c.hit && !s.was) { s.was = 1; s.lit = t; s.bang = t; } else if (p < s.c.hit - 0.08) s.was = 0;
-        shake = Math.max(0, 1 - (t - (s.bang || -9e9)) / 500) * 14;
-      }
-      s.k = s.h / v[2]; s.x = s.w / 2 - v[0] * s.k + Math.sin(t / 17) * shake; s.y = s.h / 2 - v[1] * s.k + Math.cos(t / 13) * shake;
+      s.k = s.h / v[2]; s.x = s.w / 2 - v[0] * s.k; s.y = s.h / 2 - v[1] * s.k;
       from = film[film.length - 1][1] - v[0];
       var on = clamp(Math.min((p - s.c.words[0]) / 0.1, (s.c.words[1] - p) / 0.07 + 1), 0, 1);
       s.say.style.opacity = on; s.say.style.transform = "translateY(" + (1 - on) * (p < s.c.words[0] + 0.1 ? 50 : -50) + "px)"; s.say.style.visibility = on ? "" : "hidden";

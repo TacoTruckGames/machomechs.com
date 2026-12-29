@@ -561,7 +561,7 @@ section { padding: 72px 0; }
   position: absolute; inset: 0; z-index: -1;
   background:
     linear-gradient(180deg, rgba(18, 3, 32, 0.6), var(--bg)),
-    url("../images/scenes/walkout/plate-s.webp") center 60% / cover no-repeat;
+    url("../images/scenes/walkout/plate-s.webp") center 55% / cover no-repeat;
   opacity: 0.6;
 }
 .page-header .logo-link { display: inline-block; }

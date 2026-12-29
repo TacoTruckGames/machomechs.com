@@ -1,6 +1,7 @@
 /* A phone held upright: long scrolls that the camera travels through (home.js, "tall"). The link in index.html holds the media query. */
   .home { --foot: calc(100lvh - 100svh); }   /* what the browser's bar may cover */
   .live .pin { height: 100lvh; }
+  .world img:first-child { -webkit-mask-image: linear-gradient(#000 82%, transparent 99%); mask-image: linear-gradient(#000 82%, transparent 99%); }   /* the picture ends above the foot of a phone */
   .hero2 { height: 440svh; } .clash { height: 360svh; } .army { height: 330svh; } .end { height: 240svh; }
   .hero2 .say { bottom: calc(26px + var(--foot)); }
   .hero2 h1 img { width: min(84vw, 420px); }

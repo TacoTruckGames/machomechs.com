@@ -28,7 +28,7 @@ html:has(body.home) { overflow-x: clip; }   /* so that body clips too: moving th
 
 /* living scenes: layers in the game's own 1920 x 1080 title coordinates */
 .live { position: relative; }
-.live .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0d0218 center / cover no-repeat; }
+.live .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0d0218 50% 65% / auto 141% no-repeat; } /* (the plate reaches past the picture on every side, mirrored: not shown) */
 .world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
 .world img { position: absolute; max-width: none; height: auto; will-change: transform; }
 .live canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -77,9 +77,9 @@ html:has(body.home) { overflow-x: clip; }   /* so that body clips too: moving th
 
 /* the grapple */
 .clash { height: 190vh; }
-.clash .pin { background-image: url("../images/scenes/grapple/plate-s.webp"); }
-.clash .sheet { background: linear-gradient(270deg, rgba(10, 1, 20, 0.8), rgba(10, 1, 20, 0.3) 40%, transparent 58%), linear-gradient(0deg, #0d0218, transparent 26%, transparent 80%, #0d0218); }
-.clash .say { position: absolute; right: clamp(18px, 4.5vw, 90px); top: 50%; translate: 0 -50%; width: min(38vw, 600px); }
+.clash .pin { background-image: url("../images/scenes/crucible/plate-s.webp"); }
+.clash .sheet { background: linear-gradient(90deg, rgba(10, 1, 20, 0.8), rgba(10, 1, 20, 0.3) 40%, transparent 58%), linear-gradient(0deg, #0d0218, transparent 26%, transparent 80%, #0d0218); }
+.clash .say { position: absolute; left: clamp(18px, 4.5vw, 90px); top: 50%; translate: 0 -50%; width: min(38vw, 600px); }
 
 /* choose a reply */
 .reply { position: relative; background: #0d0218; }
@@ -147,9 +147,9 @@ html:has(body.home) { overflow-x: clip; }   /* so that body clips too: moving th
 
 /* bosses */
 .army { height: 190vh; }
-.army .pin { background-image: url("../images/scenes/summit/plate-s.webp"); }
-.army .sheet { background: linear-gradient(270deg, rgba(10, 1, 20, 0.82), rgba(10, 1, 20, 0.2) 42%, transparent 56%), linear-gradient(0deg, #0d0218, transparent 24%, transparent 82%, #0d0218); }
-.army .say { position: absolute; right: clamp(18px, 4.5vw, 90px); top: 50%; translate: 0 -50%; width: min(38vw, 600px); }
+.army .pin { background-image: url("../images/scenes/barge/plate-s.webp"); }
+.army .sheet { background: linear-gradient(90deg, rgba(10, 1, 20, 0.82), rgba(10, 1, 20, 0.2) 42%, transparent 56%), linear-gradient(0deg, #0d0218, transparent 24%, transparent 82%, #0d0218); }
+.army .say { position: absolute; left: clamp(18px, 4.5vw, 90px); top: 50%; translate: 0 -50%; width: min(38vw, 600px); }
 .roll { overflow: hidden; padding: 10px 0; background: #0d0218; }
 .roll div { display: flex; width: max-content; animation: roll 60s linear infinite; }
 .roll.back div { animation-direction: reverse; }
