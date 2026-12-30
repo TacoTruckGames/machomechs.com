@@ -7,15 +7,13 @@
    becomes a link with the label you set here.
    ════════════════════════════════════════════════════════════════════ */
 var STORE_LINKS = {
-  steam:   { url: "", label: "Wishlist" },   // Steam (use "Buy now" once it is out)
-  epic:    { url: "", label: "Wishlist" },   // Epic Games Store
-  xbox:    { url: "", label: "Wishlist" }    // Xbox (Microsoft Store)
+  epic: { url: "", label: "Wishlist" }   // Epic Games Store (use "Buy now" once it is out)
 };
 
 (function () {
   "use strict";
 
-  /* Store buttons: <li class="store" data-store="steam" data-name="Steam"><span><img class="badge" alt="Coming soon on Steam"><small>Coming soon</small></span></li>
+  /* Store buttons: <li class="store" data-store="epic" data-name="the Epic Games Store"><span><img class="badge" alt="Coming soon on the Epic Games Store"><small>Coming soon</small></span></li>
      With a URL set, the whole badge becomes the link and "Coming soon" becomes the label. */
   document.querySelectorAll(".store[data-store]").forEach(function (li) {
     var cfg = STORE_LINKS[li.getAttribute("data-store")];
